@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Assessment Results - Corporate Wellness Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background: linear-gradient(135deg, #F6FFFD 0%, #FFFFFF 60%);
+                min-height: 100vh;
+                padding: 20px;
+                position: relative;
+                overflow-x: hidden;
+                color: #1f2937;
+            }
+
+            /* Personalized Wellness System Styles */
+            .wellness-recommendations {
+                background: #ffffff;
+                border-radius: 24px;
+                padding: 35px;
+                margin: 30px 0;
+                box-shadow: 0 16px 40px rgba(0, 124, 108, 0.08);
+                border: 1px solid rgba(0, 168, 133, 0.15);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .wellness-recommendations::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, #007C6C 0%, #00A885 50%, #007C6C 100%);
+            }
+
+            .wellness-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #f3f4f6;
+            }
+
+            .wellness-title {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .wellness-title i {
+                color: #007C6C;
+                font-size: 2rem;
+            }
+
+            .stress-level-badge {
+                padding: 12px 20px;
+                border-radius: 30px;
+                font-weight: 600;
+                font-size: 1rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            }
+
+            .stress-high {
+                background: linear-gradient(135deg, #F8F9FA, #E9ECEF);
+                color: #495057;
+                border: 2px solid #DEE2E6;
+            }
+
+            .stress-medium {
+                background: linear-gradient(135deg, #F8F9FA, #E9ECEF);
+                color: #495057;
+                border: 2px solid #DEE2E6;
+            }
+
+            /* .stress-low-normal styling removed as requested */
+
+            .wellness-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+                gap: 25px;
+                margin-bottom: 35px;
+            }
+
+            .wellness-category {
+                background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+                border-radius: 18px;
+                padding: 28px;
+                border: 2px solid #E5E7EB;
+                transition: all 0.4s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .wellness-category::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 4px;
+                height: 100%;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+            }
+
+            .wellness-category:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 124, 108, 0.15);
+                border-color: #007C6C;
+            }
+
+            .category-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 20px;
+                font-size: 1.3rem;
+                font-weight: 600;
+                color: #0f172a;
+            }
+
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.4rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+
+            .urgent-icon { 
+                background: linear-gradient(135deg, #FEE2E2, #FCA5A5); 
+                color: #DC2626; 
+            }
+            .therapy-icon { 
+                background: linear-gradient(135deg, #DDD6FE, #C4B5FD); 
+                color: #7C3AED; 
+            }
+            .wellness-icon { 
+                background: linear-gradient(135deg, #DCFCE7, #A7F3D0); 
+                color: #059669; 
+            }
+            .resources-icon { 
+                background: linear-gradient(135deg, #DBEAFE, #93C5FD); 
+                color: #2563EB; 
+            }
+            .tracking-icon { 
+                background: linear-gradient(135deg, #FEF3C7, #FCD34D); 
+                color: #D97706; 
+            }
+
+            .wellness-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .wellness-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 15px 0;
+                border-bottom: 1px solid #E5E7EB;
+                line-height: 1.6;
+            }
+
+            .wellness-item:last-child {
+                border-bottom: none;
+            }
+
+            .wellness-item i {
+                color: #007C6C;
+                margin-top: 3px;
+                font-size: 1.2rem;
+                min-width: 20px;
+            }
+
+            /* Therapist Recommendations */
+            .therapist-recommendations {
+                margin-top: 35px;
+            }
+
+            .therapist-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 25px;
+                margin-top: 25px;
+            }
+
+            .therapist-card {
+                background: #ffffff;
+                border-radius: 18px;
+                padding: 25px;
+                border: 2px solid #E5E7EB;
+                transition: all 0.4s ease;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            }
+
+            .therapist-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #007C6C, #00A885);
+            }
+
+            .therapist-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 25px 50px rgba(0, 124, 108, 0.2);
+                border-color: #007C6C;
+            }
+
+            .therapist-header {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                margin-bottom: 18px;
+            }
+
+            .therapist-avatar {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.5rem;
+                box-shadow: 0 8px 20px rgba(0, 124, 108, 0.3);
+            }
+
+            .therapist-name {
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #0f172a;
+                margin: 0;
+            }
+
+            .therapist-specialty {
+                color: #6b7280;
+                font-size: 0.95rem;
+                margin-top: 4px;
+                font-weight: 500;
+            }
+
+            .therapist-details {
+                margin-bottom: 20px;
+            }
+
+            .detail-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 10px;
+                font-size: 0.95rem;
+                color: #374151;
+            }
+
+            .detail-row i {
+                color: #6b7280;
+                width: 18px;
+                font-size: 1rem;
+            }
+
+            .platform-badge {
+                padding: 6px 12px;
+                border-radius: 15px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            .platform-live-love-laugh { background: #FEE2E2; color: #DC2626; }
+            .platform-mindclan { background: #DBEAFE; color: #2563EB; }
+            .platform-therapyroute { background: #DCFCE7; color: #16A34A; }
+
+            .therapist-actions {
+                display: flex;
+                gap: 12px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 12px 18px;
+                border-radius: 12px;
+                text-decoration: none;
+                font-size: 0.95rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+                flex: 1;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                color: white;
+                border: none;
+                box-shadow: 0 8px 20px rgba(0, 124, 108, 0.3);
+            }
+
+            .btn-secondary {
+                background: #F3F4F6;
+                color: #374151;
+                border: 2px solid #D1D5DB;
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(0, 124, 108, 0.4);
+            }
+
+            .btn-secondary:hover {
+                background: #E5E7EB;
+                border-color: #9CA3AF;
+            }
+
+            /* Interactive Features */
+            .wellness-tools {
+                background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+                border-radius: 20px;
+                padding: 30px;
+                margin-top: 35px;
+                border: 2px solid #CBD5E1;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            }
+
+            .tools-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 25px;
+                margin-top: 25px;
+            }
+
+            .tool-card {
+                background: #ffffff;
+                border-radius: 16px;
+                padding: 25px;
+                text-align: center;
+                border: 2px solid #E5E7EB;
+                transition: all 0.4s ease;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .tool-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #007C6C, #00A885);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            .tool-card:hover::before {
+                transform: scaleX(1);
+            }
+
+            .tool-card:hover {
+                transform: translateY(-5px);
+                border-color: #007C6C;
+                box-shadow: 0 20px 40px rgba(0, 124, 108, 0.15);
+            }
+
+            .tool-icon {
+                width: 70px;
+                height: 70px;
+                margin: 0 auto 20px;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                border-radius: 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.8rem;
+                box-shadow: 0 12px 30px rgba(0, 124, 108, 0.3);
+            }
+
+            .tool-title {
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #0f172a;
+                margin-bottom: 10px;
+            }
+
+            .tool-description {
+                color: #6b7280;
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+            /* Redesigned Wellness Tools - Primary Actions */
+            .primary-actions {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 20px;
+                margin-top: 25px;
+                margin-bottom: 30px;
+            }
+
+            .primary-action-card {
+                background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+                border-radius: 20px;
+                padding: 30px;
+                cursor: pointer;
+                transition: all 0.4s ease;
+                border: 3px solid transparent;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            }
+
+            .primary-action-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, #007C6C20, #00A88520);
+                opacity: 0;
+                transition: all 0.4s ease;
+                z-index: 1;
+            }
+
+            .primary-action-card:hover::before {
+                opacity: 1;
+            }
+
+            .primary-action-card:hover {
+                transform: translateY(-8px);
+                border-color: #007C6C;
+                box-shadow: 0 20px 40px rgba(0, 124, 108, 0.2);
+            }
+
+            .download-card {
+                border-left: 5px solid #007C6C;
+            }
+
+            .resources-card {
+                border-left: 5px solid #00A885;
+            }
+
+            .action-icon {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .action-icon i {
+                font-size: 2rem;
+                color: white;
+            }
+
+            .action-content {
+                position: relative;
+                z-index: 2;
+            }
+
+            .action-title {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: #0f172a;
+                margin-bottom: 8px;
+            }
+
+            .action-subtitle {
+                color: #6b7280;
+                font-size: 1rem;
+                line-height: 1.5;
+                margin-bottom: 20px;
+            }
+
+            .action-cta {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 30px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .primary-action-card:hover .action-cta {
+                background: linear-gradient(135deg, #005f56, #007d6b);
+                transform: scale(1.05);
+            }
+
+            .cta-text {
+                font-size: 1rem;
+            }
+
+            /* Secondary Tools Section */
+            .secondary-tools {
+                background: rgba(248, 250, 252, 0.6);
+                border-radius: 16px;
+                padding: 25px;
+                border: 1px solid #e5e7eb;
+            }
+
+            .tools-section-header {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .tools-section-header h4 {
+                color: #374151;
+                font-size: 1.1rem;
+                margin-bottom: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .tools-section-header p {
+                color: #6b7280;
+                font-size: 0.9rem;
+                margin: 0;
+            }
+
+            .secondary-tools-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+
+            .secondary-tool {
+                background: white;
+                border: 2px solid #e5e7eb;
+                border-radius: 12px;
+                padding: 16px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .secondary-tool:hover {
+                border-color: #007C6C;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 124, 108, 0.15);
+            }
+
+            .secondary-tool i {
+                font-size: 1.3rem;
+                color: #007C6C;
+            }
+
+            .secondary-tool span {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #374151;
+            }
+
+            .troubleshoot-toggle {
+                background: linear-gradient(135deg, #fef3c7, #fde68a);
+                border-color: #f59e0b;
+            }
+
+            .troubleshoot-toggle:hover {
+                border-color: #d97706;
+            }
+
+            .troubleshoot-toggle i {
+                color: #d97706;
+            }
+
+            /* Troubleshoot Section */
+            .troubleshoot-section {
+                background: #fffbf0;
+                border: 2px solid #fbbf24;
+                border-radius: 12px;
+                padding: 20px;
+                margin-top: 15px;
+            }
+
+            .troubleshoot-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 15px;
+                color: #92400e;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .troubleshoot-tools {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 12px;
+            }
+
+            .troubleshoot-tool {
+                background: white;
+                border: 2px solid #fbbf24;
+                border-radius: 8px;
+                padding: 12px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .troubleshoot-tool:hover {
+                background: #fef3c7;
+                border-color: #f59e0b;
+            }
+
+            .troubleshoot-tool i {
+                font-size: 1.1rem;
+                color: #d97706;
+            }
+
+            .troubleshoot-tool span {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #92400e;
+            }
+
+            /* Animation for troubleshoot section */
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Responsive Design for New Layout */
+            @media (max-width: 768px) {
+                .primary-actions {
+                    grid-template-columns: 1fr;
+                    gap: 15px;
+                }
+                
+                .primary-action-card {
+                    padding: 20px;
+                }
+                
+                .action-icon {
+                    width: 50px;
+                    height: 50px;
+                }
+                
+                .action-icon i {
+                    font-size: 1.5rem;
+                }
+                
+                .action-title {
+                    font-size: 1.2rem;
+                }
+                
+                .secondary-tools-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                
+                .troubleshoot-tools {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Chatbot Integration */
+            .chatbot-container {
+                position: fixed;
+                bottom: 25px;
+                right: 25px;
+                z-index: 1000;
+            }
+
+            .chatbot-toggle {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.8rem;
+                cursor: pointer;
+                box-shadow: 0 12px 30px rgba(0, 124, 108, 0.4);
+                transition: all 0.3s ease;
+                border: none;
+            }
+
+            .chatbot-toggle:hover {
+                transform: scale(1.1);
+                box-shadow: 0 20px 40px rgba(0, 124, 108, 0.5);
+            }
+
+            .chatbot-window {
+                position: absolute;
+                bottom: 80px;
+                right: 0;
+                width: 380px;
+                height: 450px;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+                border: 2px solid #E5E7EB;
+                display: none;
+                flex-direction: column;
+                overflow: hidden;
+            }
+
+            .chatbot-header {
+                background: linear-gradient(135deg, #007C6C, #00A885);
+                color: white;
+                padding: 20px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 1.1rem;
+            }
+
+            .chatbot-messages {
+                flex: 1;
+                padding: 20px;
+                overflow-y: auto;
+                background: #F8FAFC;
+            }
+
+            .chatbot-input {
+                padding: 20px;
+                border-top: 1px solid #E5E7EB;
+                display: flex;
+                gap: 12px;
+            }
+
+            .chatbot-input input {
+                flex: 1;
+                padding: 12px;
+                border: 2px solid #D1D5DB;
+                border-radius: 12px;
+                outline: none;
+                font-size: 0.95rem;
+            }
+
+            .chatbot-input input:focus {
+                border-color: #007C6C;
+            }
+
+            .chatbot-input button {
+                padding: 12px 18px;
+                background: #007C6C;
+                color: white;
+                border: none;
+                border-radius: 12px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .chatbot-input button:hover {
+                background: #00A885;
+            }
+
+            /* Progress Tracking */
+            .progress-tracking {
+                background: #ffffff;
+                border-radius: 20px;
+                padding: 30px;
+                margin-top: 35px;
+                border: 2px solid #E5E7EB;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            }
+
+            .progress-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 25px;
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #0f172a;
+            }
+
+            .progress-metrics {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 25px;
+            }
+
+            .metric-card {
+                background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+                border-radius: 16px;
+                padding: 25px;
+                text-align: center;
+                border: 2px solid #E5E7EB;
+                transition: all 0.3s ease;
+            }
+
+            .metric-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            }
+
+            .metric-value {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #007C6C;
+                margin-bottom: 8px;
+            }
+
+            .metric-label {
+                color: #6b7280;
+                font-size: 0.95rem;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .wellness-grid, .therapist-grid, .tools-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .wellness-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 20px;
+                }
+                
+                .chatbot-window {
+                    width: 320px;
+                    height: 400px;
+                }
+                
+                .therapist-actions {
+                    flex-direction: column;
+                }
+
+                .wellness-title {
+                    font-size: 1.5rem;
+                }
+
+                .wellness-recommendations {
+                    padding: 25px;
+                }
+            }        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 124, 108, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 80% 20%, rgba(0, 184, 153, 0.06) 0%, transparent 55%),
+                radial-gradient(circle at 40% 40%, rgba(0, 124, 108, 0.04) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+            border: 1px solid #E5E7EB;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(2, 44, 34, 0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #073b35;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: none;
+        }
+
+        .header p {
+            color: #4b5563;
+            font-size: 1.1rem;
+            font-weight: 400;
+            text-shadow: none;
+        }
+
+        .medical-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #007C6C 0%, #00A885 100%);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+            border: 1px solid rgba(0, 168, 133, 0.25);
+        }
+
+        .employee-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            background: #F8FFFE;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .info-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: #0f172a;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .result-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 8px 24px rgba(0, 124, 108, 0.25));
+            animation: pulse 2s ease-in-out infinite;
+            color: #007C6C;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stress-level {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #000000;
+            text-shadow: none;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .stress-description {
+            color: #000000;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-shadow: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stress-low { color: #10b981; }
+
+        .stress-medium {
+            color: #495057;
+            text-shadow: none;
+        }
+
+        .stress-high {
+            color: #495057;
+            text-shadow: none;
+        }
+
+        .precautions-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #E6F4F1;
+            border-radius: 20px;
+            border: 1px solid #BFE8DF;
+        }
+
+        .precautions-section h3 {
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .precautions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .precaution-card {
+            background: #F8FFFE;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInRow 0.8s ease forwards;
+        }
+
+        /* Staggered animation for each card */
+        .precaution-card:nth-child(1) { animation-delay: 0.1s; }
+        .precaution-card:nth-child(2) { animation-delay: 0.2s; }
+        .precaution-card:nth-child(3) { animation-delay: 0.3s; }
+        .precaution-card:nth-child(4) { animation-delay: 0.4s; }
+        .precaution-card:nth-child(5) { animation-delay: 0.5s; }
+        .precaution-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Continuous floating animation for cards */
+                .precaution-card.animate-float {
+            animation: floatCard 1s ease-in-out forwards;
+        }
+        
+        .precaution-card:nth-child(1).animate-float { animation-delay: 0s; }
+        .precaution-card:nth-child(2).animate-float { animation-delay: 0.1s; }
+        .precaution-card:nth-child(3).animate-float { animation-delay: 0.2s; }
+        .precaution-card:nth-child(4).animate-float { animation-delay: 0.3s; }
+        .precaution-card:nth-child(5).animate-float { animation-delay: 0.4s; }
+        .precaution-card:nth-child(6).animate-float { animation-delay: 0.5s; }
+
+        .precaution-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+        }
+
+        /* Row slide-in animation */
+        @keyframes slideInRow {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Floating animation for cards */
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Pulse glow effect for precaution section title */
+        .precautions-section h3 {
+            color: #007C6C;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            animation: none;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.40), 0 0 40px rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        .precaution-card h4 {
+            color: #065f54;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .precaution-card p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .medical-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 124, 108, 0.06) 0%, rgba(0, 168, 133, 0.06) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            border: 1px solid #BFE8DF;
+        }
+
+        .medical-image i {
+            font-size: 4rem;
+            color: #007C6C;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            color: #f2f2f2;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 8px 25px rgba(255, 255, 255, 0.10),
+                0 0 0 1px rgba(255, 255, 255, 0.14);
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .back-btn:hover::before {
+            left: 100%;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 15px 35px rgba(255, 255, 255, 0.18),
+                0 0 0 1px rgba(255, 255, 255, 0.28);
+        }
+
+        .back-btn:active {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .employee-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .precautions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .result-icon {
+                font-size: 4rem;
+                text-align: center;
+            }
+
+            .stress-level {
+                font-size: 2.5rem;
+                text-align: center;
+            }
+        }
+
+        /* Floating particles effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Success animation for results */
+        .result-section {
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #007C6C, #00A885);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 124, 108, 0.30);
+        }
+
+        .nav-btn i {
+            margin-right: 8px;
+        }
+
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, #0EA5A5, #2DD4BF);
+            box-shadow: 0 8px 24px rgba(14, 165, 165, 0.25);
+        }
+
+        .nav-btn.secondary:hover {
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.20);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Employee Information Card -->
+        <div class="card">
+            <div class="header">
+                <div class="medical-badge">
+                    <i class="fas fa-heartbeat"></i> Corporate Wellness Portal
+                </div>
+                <h1><i class="fas fa-user-md"></i> Employee Health Assessment Results</h1>
+                <p>Comprehensive analysis of health metrics and stress level evaluation</p>
+            </div>
+            
+            <div class="employee-info">
+                <div class="info-item">
+                    <div class="info-label">Employee Name</div>
+                    <div class="info-value">{{ emp_name }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Employee ID</div>
+                    <div class="info-value">{{ emp_id }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">{{ form_data.Age }} years</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Hours Worked</div>
+                    <div class="info-value">{{ form_data.Hours_worked }} hrs/day</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sleeping Hours</div>
+                    <div class="info-value">{{ form_data.sleeping_hours }} hrs/night</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Meetings per Day</div>
+                    <div class="info-value">{{ form_data.meetings_per_day }} meetings</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Performance Rating</div>
+                    <div class="info-value">{{ form_data.Credit_received }}/100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="card">
+            <div class="result-section">
+                <div class="medical-image">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                
+                <div class="result-icon">
+                    {% if prediction == 'low/normal' %}
+                        <i class="fas fa-heart stress-low"></i>
+                    {% elif prediction == 'medium' %}
+                        <i class="fas fa-exclamation-triangle stress-medium"></i>
+                    {% else %}
+                        <i class="fas fa-exclamation-circle stress-high"></i>
+                    {% endif %}
+                </div>
+                
+                <div class="stress-level stress-{{ prediction.replace('/', '-') }}">
+                    {{ prediction.upper() }} STRESS LEVEL
+                </div>
+                
+                <div class="stress-description">
+                    {% if prediction == 'low/normal' %}
+                        <strong>Excellent Health Status!</strong> Employee demonstrates healthy stress levels and optimal work-life balance. Continue maintaining current wellness practices and consider implementing advanced wellness programs to sustain this positive state.
+                    {% elif prediction == 'medium' %}
+                        <strong>Moderate Health Concern!</strong> Elevated stress levels detected requiring attention. Implement stress management strategies, workload adjustments, and regular wellness check-ins. Monitor progress and provide comprehensive support resources.
+                    {% else %}
+                        <strong>Critical Health Alert!</strong> High stress levels identified requiring immediate intervention. Consult with HR and wellness professionals. Consider workload reduction, counseling services, and intensive monitoring protocols.
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Personalized Wellness Recommendations -->
+            <div class="wellness-recommendations">
+                <div class="wellness-header">
+                    <div class="wellness-title">
+                        <i class="fas fa-brain"></i>
+                        Personalized Wellness Plan
+                    </div>
+                    <div class="stress-level-badge stress-{{ prediction.replace('/', '-') }}">
+                        {% if prediction == 'low/normal' %}
+                            <i class="fas fa-check-circle"></i> Low Stress Level
+                        {% elif prediction == 'medium' %}
+                            <i class="fas fa-exclamation-circle"></i> Medium Stress Level
+                        {% else %}
+                            <i class="fas fa-exclamation-triangle"></i> High Stress Level
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="wellness-grid">
+                    {% if prediction == 'high' %}
+                        <!-- HIGH STRESS RECOMMENDATIONS -->
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon urgent-icon">
+                                    <i class="fas fa-ambulance"></i>
+                                </div>
+                                Immediate Support Required
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <span><strong>Emergency Support:</strong> Contact crisis helpline immediately - NIMHANS: 080-46110007, Vandrevala Foundation: 9999666555</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-user-md"></i>
+                                    <span><strong>Professional Help:</strong> Schedule urgent consultation with certified mental health professional within 24-48 hours</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span><strong>Work Adjustments:</strong> Discuss immediate workload reduction and flexible arrangements with HR department</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-bed"></i>
+                                    <span><strong>Medical Leave:</strong> Consider temporary stress leave to focus on recovery and stabilization</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon therapy-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                Specialized Therapy Approaches
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-comments"></i>
+                                    <span><strong>Cognitive Behavioral Therapy (CBT):</strong> Evidence-based approach for severe stress, anxiety, and depression management</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-heart"></i>
+                                    <span><strong>Trauma-Informed Care:</strong> Specialized treatment for work-related trauma, burnout, and PTSD symptoms</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-users"></i>
+                                    <span><strong>Group Therapy:</strong> Peer support sessions with others experiencing similar high-stress challenges</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-capsules"></i>
+                                    <span><strong>Psychiatric Evaluation:</strong> Assessment for potential medication support in conjunction with therapy</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon wellness-icon">
+                                    <i class="fas fa-first-aid"></i>
+                                </div>
+                                Crisis Management Tools
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-lungs"></i>
+                                    <span><strong>Emergency Breathing:</strong> 4-7-8 breathing technique for immediate panic relief (inhale 4, hold 7, exhale 8)</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span><strong>Crisis Apps:</strong> Install Sanvello, Youper, or PTSD Coach for 24/7 emergency support tools</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span><strong>Safety Planning:</strong> Create detailed crisis response plan with emergency contacts and coping strategies</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-home"></i>
+                                    <span><strong>Safe Environment:</strong> Establish calming space at home with comfort items and stress-relief tools</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    {% elif prediction == 'medium' %}
+                        <!-- MEDIUM STRESS RECOMMENDATIONS -->
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon therapy-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                Professional Support Strategy
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span><strong>Regular Sessions:</strong> Schedule bi-weekly or monthly sessions with licensed therapist or counselor</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-video"></i>
+                                    <span><strong>Telehealth Options:</strong> Utilize online therapy platforms for flexible, convenient mental health support</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span><strong>Progress Monitoring:</strong> Track stress levels weekly using validated assessment tools and mood tracking</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span><strong>Skills Training:</strong> Learn stress management techniques through workshops or online courses</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon wellness-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                Daily Wellness Practices
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-om"></i>
+                                    <span><strong>Mindfulness Meditation:</strong> Practice 15-20 minutes daily using Headspace, Calm, or Insight Timer apps</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-pen"></i>
+                                    <span><strong>Stress Journaling:</strong> Daily reflection to identify triggers, patterns, and track emotional progress</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-running"></i>
+                                    <span><strong>Regular Exercise:</strong> 30 minutes moderate activity 4-5 times weekly - walking, yoga, swimming, or cycling</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-moon"></i>
+                                    <span><strong>Sleep Hygiene:</strong> Establish consistent sleep schedule with 7-9 hours nightly and relaxation routine</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon resources-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                Social & Community Support
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-handshake"></i>
+                                    <span><strong>Support Groups:</strong> Join workplace wellness groups or community stress management workshops</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-comments"></i>
+                                    <span><strong>Peer Networks:</strong> Connect with colleagues or friends for regular check-ins and mutual support</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-heart"></i>
+                                    <span><strong>Family Involvement:</strong> Educate family members about stress management and healthy boundaries</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-globe"></i>
+                                    <span><strong>Online Communities:</strong> Participate in moderated mental health forums and support networks</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    {% else %}
+                        <!-- LOW STRESS RECOMMENDATIONS -->
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon wellness-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                Maintain Peak Performance
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span><strong>Continue Excellence:</strong> Maintain your outstanding wellness habits and work-life integration strategies</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span><strong>Preventive Care:</strong> Regular wellness check-ups and proactive stress prevention measures</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span><strong>Optimization:</strong> Fine-tune existing strategies for even better performance and satisfaction</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span><strong>Advanced Training:</strong> Attend resilience, emotional intelligence, and leadership development programs</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon resources-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                Growth & Development
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span><strong>Mentorship Role:</strong> Share your wellness expertise by mentoring colleagues in stress management</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-star"></i>
+                                    <span><strong>Leadership Opportunities:</strong> Lead wellness initiatives and stress prevention programs in your organization</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <span><strong>Certification Programs:</strong> Consider wellness coaching or mindfulness instructor certifications</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-handshake"></i>
+                                    <span><strong>Community Impact:</strong> Volunteer for mental health awareness and community wellness programs</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="wellness-category">
+                            <div class="category-header">
+                                <div class="category-icon tracking-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                Continuous Enhancement
+                            </div>
+                            <ul class="wellness-list">
+                                <li class="wellness-item">
+                                    <i class="fas fa-video"></i>
+                                    <span><strong>Advanced Workshops:</strong> Attend cutting-edge wellness, productivity, and performance optimization seminars</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-brain"></i>
+                                    <span><strong>Cognitive Enhancement:</strong> Explore advanced mindfulness practices, biofeedback, and neurofeedback</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-dna"></i>
+                                    <span><strong>Personalized Wellness:</strong> Consider genetic testing for personalized nutrition and exercise optimization</span>
+                                </li>
+                                <li class="wellness-item">
+                                    <i class="fas fa-infinity"></i>
+                                    <span><strong>Holistic Integration:</strong> Integrate multiple wellness modalities for comprehensive life optimization</span>
+                                </li>
+                            </ul>
+                        </div>
+                    {% endif %}
+            </div>
+
+            <!-- Interactive Wellness Tools - Redesigned for Better UX -->
+            <div class="wellness-tools">
+                <div class="category-header">
+                    <div class="category-icon resources-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    Your Wellness Action Center
+                </div>
+                
+                <!-- Primary Actions Section -->
+                <div class="primary-actions">
+                    <div class="primary-action-card download-card" onclick="downloadWellnessGuide('{{ prediction }}')">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Get Your Wellness Guide</h3>
+                            <p class="action-subtitle">
+                                {% if prediction == 'high' %}Crisis Management{% elif prediction == 'medium' %}Stress Reduction{% else %}Performance Optimization{% endif %}
+                                Plan - Personalized for You
+                            </p>
+                            <div class="action-cta">
+                                <span class="cta-text">Download Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="primary-action-card resources-card" onclick="openResourceLibrary()">
+                        <div class="action-icon">
+                            <i class="fas fa-book-medical"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Access Resource Library</h3>
+                            <p class="action-subtitle">
+                                Curated wellness tools, articles & professional support resources
+                            </p>
+                            <div class="action-cta">
+                                <span class="cta-text">Explore Resources</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Tools Section -->
+                <div class="secondary-tools">
+                    <div class="tools-section-header">
+                        <h4><i class="fas fa-tools"></i> Additional Wellness Tools</h4>
+                        <p>Track progress and access alternative options</p>
+                    </div>
+                    
+                    <div class="secondary-tools-grid">
+                        <div class="secondary-tool" onclick="openWellnessGuideOnline('{{ prediction }}')">
+                            <i class="fas fa-eye"></i>
+                            <span>View Guide Online</span>
+                        </div>
+                        
+                        <div class="secondary-tool" onclick="startWellnessAssessment()">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Weekly Check-in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stress Prevention Precautions Card -->
+
+        <!-- Stress Prevention Precautions Card -->
+        <div class="card">
+            <div class="precautions-section">
+                <h3><i class="fas fa-shield-alt"></i> Workplace Wellness & Stress Prevention Guidelines</h3>
+                
+                <div class="precautions-grid">
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-clock"></i> Time Management</h4>
+                        <p>Implement structured work schedules with regular breaks. Use time-blocking techniques and prioritize tasks to reduce work-related stress and improve productivity.</p>
+                    </div>
+                    
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-bed"></i> Sleep Hygiene</h4>
+                        <p>Maintain 7-9 hours of quality sleep. Establish consistent sleep schedules, create a restful environment, and avoid screens before bedtime to improve recovery.</p>
+                    </div>
+                    
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-dumbbell"></i> Physical Activity</h4>
+                        <p>Engage in regular exercise for at least 30 minutes daily. Include stretching breaks during work hours and consider workplace wellness programs to promote physical health.</p>
+                    </div>
+                    
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-leaf"></i> Mindfulness & Relaxation</h4>
+                        <p>Practice meditation, deep breathing exercises, and mindfulness techniques. Take short mental breaks throughout the day to reduce stress and improve focus.</p>
+                    </div>
+                    
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-users"></i> Social Support</h4>
+                        <p>Build strong workplace relationships and maintain open communication with supervisors. Seek support from colleagues and participate in team-building activities.</p>
+                    </div>
+                    
+                    <div class="precaution-card">
+                        <h4><i class="fas fa-utensils"></i> Nutrition & Hydration</h4>
+                        <p>Maintain balanced nutrition with regular meals and adequate hydration. Avoid excessive caffeine and processed foods that can contribute to stress levels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="/" class="nav-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="/medical-professionals" class="nav-btn secondary">
+                <i class="fas fa-user-md"></i> Medical Professionals
+            </a>
+        </div>
+    </div>
+
+    <!-- Chatbot Integration -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <span><i class="fas fa-robot"></i> Wellness Assistant</span>
+                <button onclick="toggleChatbot()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div style="padding: 15px; background: linear-gradient(135deg, #E5E7EB, #F3F4F6); border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #007C6C;">
+                    <strong><i class="fas fa-robot"></i> Wellness Assistant:</strong> Hi! I'm here to help with your mental wellness journey. Based on your 
+                    {% if prediction == 'high' %}high stress level{% elif prediction == 'medium' %}medium stress level{% else %}low stress level{% endif %}, 
+                    how can I assist you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask about wellness strategies..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Wellness Functions with Tracking
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        // Chatbot Functionality
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+            trackWellnessInteraction('chatbot_toggle');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatbotInput');
+            const messages = document.getElementById('chatbotMessages');
+            const userMessage = input.value.trim();
+            
+            if (userMessage) {
+                // Add user message
+                const userDiv = document.createElement('div');
+                userDiv.style.cssText = 'padding: 12px 16px; background: linear-gradient(135deg, #007C6C, #00A885); color: white; border-radius: 15px; margin-bottom: 15px; text-align: right; box-shadow: 0 4px 12px rgba(0, 124, 108, 0.3);';
+                userDiv.innerHTML = `<strong><i class="fas fa-user"></i> You:</strong> ${userMessage}`;
+                messages.appendChild(userDiv);
+                
+                // Track user interaction
+                trackWellnessInteraction('chatbot_message_sent');
+                
+                // Simulate bot response
+                setTimeout(() => {
+                    const botDiv = document.createElement('div');
+                    botDiv.style.cssText = 'padding: 15px; background: linear-gradient(135deg, #E5E7EB, #F3F4F6); border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #007C6C;';
+                    
+                    const responses = {
+                        'high': [
+                            "I understand you're experiencing high stress. Have you been able to contact a crisis helpline or mental health professional? Remember, NIMHANS is available at 080-46110007.",
+                            "For immediate relief, try the 4-7-8 breathing technique: inhale for 4 counts, hold for 7, exhale for 8. Would you like me to guide you through it step by step?",
+                            "Your safety is important. If you're having thoughts of self-harm, please call NIMHANS at 080-46110007 immediately. You can also reach Vandrevala Foundation at 9999666555.",
+                            "High stress requires immediate attention. Have you considered discussing stress leave with your HR department? Your mental health is a priority.",
+                            "I recommend downloading the crisis management guide I've prepared for you. It contains emergency contacts and immediate coping strategies."
+                        ],
+                        'medium': [
+                            "Medium stress is manageable with the right strategies. Have you tried any of the mindfulness apps like Headspace or Calm that I recommended?",
+                            "Regular exercise can significantly reduce stress. What types of physical activities do you enjoy? I can suggest stress-reducing exercises.",
+                            "Tracking your stress patterns can be helpful. Would you like tips on starting a wellness journal or using mood tracking apps?",
+                            "Bi-weekly therapy sessions can be very beneficial for medium stress levels. Have you considered online therapy options for convenience?",
+                            "Sleep hygiene is crucial for stress management. Are you maintaining a consistent sleep schedule with 7-9 hours nightly?"
+                        ],
+                        'low': [
+                            "Great job maintaining low stress levels! What wellness practices have been working best for you? I'd love to learn from your success.",
+                            "Since you're doing well, would you be interested in advanced techniques like biofeedback, neurofeedback, or peak performance coaching?",
+                            "You could help others by sharing your wellness strategies. Have you considered peer mentoring or leading wellness initiatives?",
+                            "Your excellent stress management makes you a perfect candidate for wellness leadership roles. Are you interested in coaching certifications?",
+                            "Consider exploring advanced optimization techniques like genetic testing for personalized nutrition or cognitive enhancement practices."
+                        ]
+                    };
+                    
+                    const stressLevel = '{{ prediction }}'.includes('high') ? 'high' : 
+                                      '{{ prediction }}'.includes('medium') ? 'medium' : 'low';
+                    const responseList = responses[stressLevel];
+                    const randomResponse = responseList[Math.floor(Math.random() * responseList.length)];
+                    
+                    botDiv.innerHTML = `<strong><i class="fas fa-robot"></i> Wellness Assistant:</strong> ${randomResponse}`;
+                    messages.appendChild(botDiv);
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1500);
+                
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        // Interactive Tool Functions with Enhanced Features
+        function downloadWellnessGuide(stressLevel) {
+            try {
+                console.log('Download Wellness Guide called with stress level:', stressLevel);
+                
+                // Create download URL for the Flask route
+                const downloadUrl = `/download-wellness-guide/${encodeURIComponent(stressLevel)}`;
+                
+                console.log('Download URL:', downloadUrl);
+                
+                // Create a temporary anchor element for downloading
+                const downloadLink = document.createElement('a');
+                downloadLink.href = downloadUrl;
+                downloadLink.download = `Wellness_Guide_${stressLevel.replace('/', '_').replace(' ', '_')}.pdf`;
+                downloadLink.style.display = 'none';
+                
+                // Add to DOM, click, and remove
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                
+                // Success feedback
+                console.log('PDF download initiated successfully');
+                
+                // Show success notification after a brief delay
+                setTimeout(() => {
+                    showNotification(`✅ Your personalized wellness guide PDF is being downloaded!`, 'success');
+                }, 500);
+                
+                // Track interaction if function exists
+                if (typeof trackWellnessInteraction === 'function') {
+                    trackWellnessInteraction(`pdf_download_${stressLevel}`);
+                }
+                
+            } catch (error) {
+                console.error('Error downloading wellness guide PDF:', error);
+                showNotification('❌ PDF download failed. Please try again or contact support.', 'error');
+            }
+        }
+
+        // Helper functions for content generation
+        function getActionPlan(stressLevel) {
+            if (stressLevel.includes('high')) {
+                return `🚨 URGENT PRIORITY ACTIONS:
+
+• Emergency Contacts: NIMHANS: 080-46110007, Vandrevala: 9999666555
+• Professional Help: Schedule urgent consultation within 24-48 hours
+• Work Adjustments: Contact HR immediately for workload reduction
+• Crisis Breathing: 4-7-8 technique (inhale 4, hold 7, exhale 8)
+• Safety Planning: Create detailed crisis response plan
+• Medical Leave: Consider temporary stress leave if needed
+
+🧠 Specialized Therapy Approaches:
+• Cognitive Behavioral Therapy (CBT) for severe stress/anxiety
+• Trauma-informed care for work-related trauma and burnout
+• Group therapy for peer support with similar challenges
+• Psychiatric evaluation for potential medication support`;
+            } else if (stressLevel.includes('medium')) {
+                return `⚠️ MEDIUM PRIORITY ACTIONS:
+
+• Professional Support: Bi-weekly/monthly therapy sessions
+• Telehealth Options: Online therapy for convenience
+• Progress Monitoring: Weekly stress level tracking
+• Skills Training: Stress management workshops/courses
+
+🌿 Daily Wellness Practices:
+• Mindfulness meditation: 15-20 minutes daily
+• Stress journaling for trigger identification
+• Regular exercise: 30 minutes, 4-5 times weekly
+• Sleep hygiene: 7-9 hours with consistent schedule
+
+👥 Social & Community Support:
+• Join workplace wellness groups or support groups
+• Build peer networks for regular check-ins
+• Involve family in stress management education`;
+            } else {
+                return `✅ EXCELLENCE MAINTENANCE ACTIONS:
+
+• Continue Success: Maintain outstanding wellness habits
+• Preventive Care: Regular wellness check-ups and monitoring
+• Optimization: Fine-tune strategies for peak performance
+• Advanced Training: Resilience and emotional intelligence programs
+
+🚀 Growth & Development Opportunities:
+• Mentorship: Share expertise by mentoring colleagues
+• Leadership: Lead wellness initiatives and stress prevention
+• Certification: Consider wellness coaching certifications
+• Community Impact: Volunteer for mental health awareness
+
+🎯 Continuous Enhancement:
+• Advanced workshops for productivity optimization
+• Cognitive enhancement: biofeedback, neurofeedback
+• Personalized wellness through genetic testing`;
+            }
+        }
+
+        function getWeeklyChecklist(stressLevel) {
+            if (stressLevel.includes('high')) {
+                return `☐ Daily crisis plan review and safety check
+☐ Emergency breathing practice (minimum 3x daily)
+☐ Professional support session attendance
+☐ Medication/treatment plan adherence
+☐ Sleep and rest prioritization
+☐ Gradual stress exposure with support
+☐ Weekly crisis response plan updates`;
+            } else if (stressLevel.includes('medium')) {
+                return `☐ Mindfulness meditation practice (15-20 min daily)
+☐ Stress journal entry and pattern analysis
+☐ Physical exercise routine (4-5 sessions weekly)
+☐ Sleep schedule consistency monitoring
+☐ Weekly therapy or counseling session
+☐ Social support network engagement
+☐ Progress tracking and strategy adjustment`;
+            } else {
+                return `☐ Advanced wellness technique practice
+☐ Peer mentoring or leadership activities
+☐ Performance optimization strategy review
+☐ Community wellness initiative participation
+☐ Continuous learning and skill development
+☐ Holistic wellness integration assessment
+☐ Impact measurement and goal setting`;
+            }
+        }
+
+        function getRecommendedApps(stressLevel) {
+            if (stressLevel.includes('high')) {
+                return `- Sanvello (Crisis management)
+- Youper (Mood tracking)
+- PTSD Coach (Trauma support)
+- Calm (Emergency meditation)`;
+            } else if (stressLevel.includes('medium')) {
+                return `- Headspace (Guided meditation)
+- Calm (Sleep and relaxation)
+- Insight Timer (Mindfulness)
+- Mood Tools (CBT techniques)`;
+            } else {
+                return `- Headspace (Advanced meditation)
+- Calm (Peak performance)
+- Waking Up (Advanced mindfulness)
+- Ten Percent Happier (Executive wellness)`;
+            }
+        }
+
+        // Alternative function to open wellness guide in new window
+        function openWellnessGuideOnline(stressLevel) {
+            try {
+                console.log('Opening Wellness Guide online with stress level:', stressLevel);
+                
+                const guideType = stressLevel.includes('high') ? 'Crisis Management' : 
+                                stressLevel.includes('medium') ? 'Stress Reduction' : 'Performance Optimization';
+                
+                const currentDate = new Date().toLocaleDateString();
+                const assessmentId = Math.random().toString(36).substr(2, 9);
+                
+                // Generate comprehensive wellness guide content
+                const guideContent = generateWellnessGuideContent(stressLevel, guideType, currentDate, assessmentId);
+                
+                // Open in new window
+                const newWindow = window.open('', '_blank', 'width=800,height=600,scrollbars=yes');
+                if (newWindow) {
+                    newWindow.document.write(guideContent);
+                    newWindow.document.close();
+                    showNotification(`Your ${guideType} guide is now open in a new window!`, 'success');
+                } else {
+                    showNotification('Please allow pop-ups to view the wellness guide online.', 'error');
+                }
+                
+                trackWellnessInteraction(`guide_online_${stressLevel}`);
+                
+            } catch (error) {
+                console.error('Error opening wellness guide online:', error);
+                showNotification('There was an error opening the wellness guide. Please try again.', 'error');
+            }
+        }
+
+        // Generate wellness guide content in HTML format
+        function generateWellnessGuideContent(stressLevel, guideType, currentDate, assessmentId) {
+            const stressSpecificContent = getStressSpecificContent(stressLevel);
+            
+            return `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🧠 ${guideType} Wellness Guide</title>
+    <meta charset="UTF-8">
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            margin: 40px; 
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            color: #1f2937;
+        }
+        .header { 
+            background: linear-gradient(135deg, #007C6C 0%, #00A885 100%); 
+            color: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            text-align: center; 
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 124, 108, 0.3);
+        }
+        .section { 
+            background: white; 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #007C6C;
+        }
+        .urgent { 
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); 
+            border-left-color: #dc2626; 
+        }
+        .medium { 
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); 
+            border-left-color: #d97706; 
+        }
+        .success { 
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); 
+            border-left-color: #059669; 
+        }
+        h1 { margin-top: 0; font-size: 2.5rem; }
+        h2 { color: #007C6C; border-bottom: 2px solid #007C6C; padding-bottom: 10px; }
+        h3 { color: #1f2937; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { 
+            padding: 8px 0; 
+            padding-left: 30px; 
+            position: relative; 
+        }
+        .checklist li:before { 
+            content: '☐'; 
+            position: absolute; 
+            left: 0; 
+            color: #007C6C; 
+            font-size: 1.2rem; 
+        }
+        .contact { 
+            background: #1f2937; 
+            color: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            text-align: center; 
+        }
+        .footer { 
+            text-align: center; 
+            margin-top: 30px; 
+            padding: 20px; 
+            background: #f8fafc; 
+            border-radius: 10px; 
+            color: #6b7280; 
+        }
+        .print-btn {
+            background: #007C6C;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px;
+        }
+        .print-btn:hover { background: #005f56; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧠 ${guideType} Wellness Guide</h1>
+        <p><strong>Employee Health Assessment Results</strong></p>
+        <p>Assessment Date: ${currentDate} | Assessment ID: ${assessmentId}</p>
+        <p><strong>Your Stress Level: ${stressLevel.charAt(0).toUpperCase() + stressLevel.slice(1)}</strong></p>
+        <button class="print-btn" onclick="window.print()">🖨️ Print Guide</button>
+        <button class="print-btn" onclick="window.close()">❌ Close</button>
+    </div>
+
+    ${stressSpecificContent}
+
+    <div class="section contact">
+        <h2 style="color: white; border-bottom: 2px solid white;">🆘 Emergency Contacts</h2>
+        <p><strong>NIMHANS Helpline:</strong> 080-46110007 (24/7)</p>
+        <p><strong>Vandrevala Foundation:</strong> 9999666555 (24/7)</p>
+        <p><strong>National Suicide Prevention:</strong> 9152987821</p>
+    </div>
+
+    <div class="footer">
+        <p><strong>Generated on:</strong> ${currentDate}</p>
+        <p><strong>Assessment ID:</strong> ${assessmentId}</p>
+        <p><strong>Next Assessment Recommended:</strong> ${new Date(Date.now() + 7*24*60*60*1000).toLocaleDateString()}</p>
+        <hr>
+        <p><em>This guide is personalized based on your Employee Health Assessment results. For immediate assistance, contact the crisis helplines listed above. Regular reassessment is recommended to track progress and adjust strategies.</em></p>
+    </div>
+</body>
+</html>`;
+        }
+
+        // Get stress-specific content based on level
+        function getStressSpecificContent(stressLevel) {
+            if (stressLevel.includes('high')) {
+                return `
+    <div class="section urgent">
+        <h2>🚨 URGENT PRIORITY ACTIONS</h2>
+        <ul>
+            <li><strong>Emergency Contacts:</strong> NIMHANS: 080-46110007, Vandrevala: 9999666555</li>
+            <li><strong>Professional Help:</strong> Schedule urgent consultation within 24-48 hours</li>
+            <li><strong>Work Adjustments:</strong> Contact HR immediately for workload reduction</li>
+            <li><strong>Crisis Breathing:</strong> 4-7-8 technique (inhale 4, hold 7, exhale 8)</li>
+            <li><strong>Safety Planning:</strong> Create detailed crisis response plan</li>
+            <li><strong>Medical Leave:</strong> Consider temporary stress leave if needed</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🧠 Specialized Therapy Approaches</h2>
+        <ul>
+            <li>Cognitive Behavioral Therapy (CBT) for severe stress/anxiety</li>
+            <li>Trauma-informed care for work-related trauma and burnout</li>
+            <li>Group therapy for peer support with similar challenges</li>
+            <li>Psychiatric evaluation for potential medication support</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📱 Crisis Management Apps</h2>
+        <ul>
+            <li><strong>Sanvello:</strong> Crisis management and mood tracking</li>
+            <li><strong>Youper:</strong> AI-powered emotional health assistant</li>
+            <li><strong>PTSD Coach:</strong> Trauma and stress support tools</li>
+            <li><strong>Calm:</strong> Emergency meditation and breathing exercises</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📋 Weekly Crisis Management Checklist</h2>
+        <ul class="checklist">
+            <li>Daily crisis plan review and safety check</li>
+            <li>Emergency breathing practice (minimum 3x daily)</li>
+            <li>Professional support session attendance</li>
+            <li>Medication/treatment plan adherence</li>
+            <li>Sleep and rest prioritization</li>
+            <li>Gradual stress exposure with support</li>
+            <li>Weekly crisis response plan updates</li>
+        </ul>
+    </div>`;
+            } else if (stressLevel.includes('medium')) {
+                return `
+    <div class="section medium">
+        <h2>⚠️ MEDIUM PRIORITY ACTIONS</h2>
+        <ul>
+            <li><strong>Professional Support:</strong> Bi-weekly/monthly therapy sessions</li>
+            <li><strong>Telehealth Options:</strong> Online therapy for convenience</li>
+            <li><strong>Progress Monitoring:</strong> Weekly stress level tracking</li>
+            <li><strong>Skills Training:</strong> Stress management workshops/courses</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🌿 Daily Wellness Practices</h2>
+        <ul>
+            <li><strong>Mindfulness meditation:</strong> 15-20 minutes daily (Headspace, Calm)</li>
+            <li><strong>Stress journaling:</strong> Track triggers and progress</li>
+            <li><strong>Regular exercise:</strong> 30 minutes, 4-5 times weekly</li>
+            <li><strong>Sleep hygiene:</strong> 7-9 hours with consistent schedule</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>👥 Social & Community Support</h2>
+        <ul>
+            <li>Join workplace wellness groups or support groups</li>
+            <li>Build peer networks for regular check-ins</li>
+            <li>Involve family in stress management education</li>
+            <li>Participate in online mental health communities</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📱 Recommended Apps</h2>
+        <ul>
+            <li><strong>Headspace:</strong> Guided meditation and mindfulness</li>
+            <li><strong>Calm:</strong> Sleep stories and relaxation</li>
+            <li><strong>Insight Timer:</strong> Free meditation sessions</li>
+            <li><strong>Mood Tools:</strong> CBT techniques and mood tracking</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📋 Weekly Stress Reduction Checklist</h2>
+        <ul class="checklist">
+            <li>Mindfulness meditation practice (15-20 min daily)</li>
+            <li>Stress journal entry and pattern analysis</li>
+            <li>Physical exercise routine (4-5 sessions weekly)</li>
+            <li>Sleep schedule consistency monitoring</li>
+            <li>Weekly therapy or counseling session</li>
+            <li>Social support network engagement</li>
+            <li>Progress tracking and strategy adjustment</li>
+        </ul>
+    </div>`;
+            } else {
+                return `
+    <div class="section success">
+        <h2>✅ EXCELLENCE MAINTENANCE ACTIONS</h2>
+        <ul>
+            <li><strong>Continue Success:</strong> Maintain outstanding wellness habits</li>
+            <li><strong>Preventive Care:</strong> Regular wellness check-ups and monitoring</li>
+            <li><strong>Optimization:</strong> Fine-tune strategies for peak performance</li>
+            <li><strong>Advanced Training:</strong> Resilience and emotional intelligence programs</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Growth & Development Opportunities</h2>
+        <ul>
+            <li><strong>Mentorship:</strong> Share expertise by mentoring colleagues</li>
+            <li><strong>Leadership:</strong> Lead wellness initiatives and stress prevention</li>
+            <li><strong>Certification:</strong> Consider wellness coaching certifications</li>
+            <li><strong>Community Impact:</strong> Volunteer for mental health awareness</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Continuous Enhancement</h2>
+        <ul>
+            <li>Advanced workshops for productivity optimization</li>
+            <li>Cognitive enhancement: biofeedback, neurofeedback</li>
+            <li>Personalized wellness through genetic testing</li>
+            <li>Holistic integration of multiple wellness modalities</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📱 Peak Performance Apps</h2>
+        <ul>
+            <li><strong>Headspace:</strong> Advanced meditation techniques</li>
+            <li><strong>Calm:</strong> Peak performance and focus sessions</li>
+            <li><strong>Waking Up:</strong> Advanced mindfulness and consciousness</li>
+            <li><strong>Ten Percent Happier:</strong> Executive wellness and productivity</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📋 Weekly Excellence Checklist</h2>
+        <ul class="checklist">
+            <li>Advanced wellness technique practice</li>
+            <li>Peer mentoring or leadership activities</li>
+            <li>Performance optimization strategy review</li>
+            <li>Community wellness initiative participation</li>
+            <li>Continuous learning and skill development</li>
+            <li>Holistic wellness integration assessment</li>
+            <li>Impact measurement and goal setting</li>
+        </ul>
+    </div>`;
+            }
+        }
+
+        function startWellnessAssessment() {
+            trackWellnessInteraction('weekly_assessment_initiated');
+            const confirm = window.confirm('🔄 Weekly Wellness Check-in\\n\\nWould you like to take a quick weekly wellness assessment? This will help track your progress and adjust recommendations based on any changes in your stress levels or wellness needs.\\n\\nThe assessment takes about 3-5 minutes and will provide updated insights.');
+            
+            if (confirm) {
+                showNotification('Redirecting to weekly wellness assessment...', 'info');
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 1500);
+            }
+        }
+
+        function openResourceLibrary() {
+            trackWellnessInteraction('resource_library_accessed');
+            
+            // Show loading notification
+            showNotification('🔄 Loading mental health resource library...', 'info');
+            
+            // Create modal for resource library
+            createResourceLibraryModal();
+        }
+
+        function createResourceLibraryModal() {
+            // Remove existing modal if present
+            const existingModal = document.getElementById('resourceLibraryModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            // Create modal container
+            const modal = document.createElement('div');
+            modal.id = 'resourceLibraryModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            `;
+
+            // Create modal content
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white;
+                width: 95%;
+                height: 90%;
+                max-width: 1200px;
+                border-radius: 15px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                transform: translateY(50px);
+                transition: transform 0.3s ease;
+            `;
+
+            // Create header
+            const header = document.createElement('div');
+            header.style.cssText = `
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            `;
+            header.innerHTML = `
+                <div>
+                    <h2 style="margin: 0; font-size: 24px;">🧠 Mental Health Resource Library</h2>
+                    <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;">Curated wellness tools, articles & professional support resources</p>
+                </div>
+                <button id="closeResourceModal" style="
+                    background: rgba(255, 255, 255, 0.2);
+                    border: none;
+                    color: white;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    font-size: 20px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background 0.3s ease;
+                " onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'">×</button>
+            `;
+
+            // Create iframe container with loading
+            const iframeContainer = document.createElement('div');
+            iframeContainer.style.cssText = `
+                width: 100%;
+                height: calc(100% - 80px);
+                position: relative;
+                background: #f8f9fa;
+            `;
+
+            // Create loading indicator
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'resourceLoadingIndicator';
+            loadingDiv.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                z-index: 10001;
+            `;
+            loadingDiv.innerHTML = `
+                <div style="
+                    width: 60px;
+                    height: 60px;
+                    border: 4px solid #e3e3e3;
+                    border-top: 4px solid #667eea;
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                    margin: 0 auto 20px auto;
+                "></div>
+                <p style="color: #666; margin: 0; font-size: 18px;">Loading wellness resources...</p>
+                <p style="color: #999; margin: 10px 0 0 0; font-size: 14px;">Connecting to wellbeinginyouroffice.com</p>
+            `;
+
+            // Create iframe
+            const iframe = document.createElement('iframe');
+            iframe.style.cssText = `
+                width: 100%;
+                height: 100%;
+                border: none;
+                opacity: 0;
+                transition: opacity 0.5s ease;
+            `;
+            iframe.src = 'https://wellbeinginyouroffice.com/free-wellbeing-resources/';
+
+            // Fallback content
+            const fallbackContent = document.createElement('div');
+            fallbackContent.id = 'resourceFallback';
+            fallbackContent.style.cssText = `
+                display: none;
+                padding: 40px;
+                text-align: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                height: calc(100% - 80px);
+                overflow-y: auto;
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            `;
+            fallbackContent.innerHTML = `
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h2 style="color: #333; margin-bottom: 30px;">📚 Mental Health & Wellness Resources</h2>
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">🔗 Direct Access</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Visit the comprehensive wellness resource library:</p>
+                        <a href="https://wellbeinginyouroffice.com/free-wellbeing-resources/" 
+                           target="_blank" 
+                           style="
+                               display: inline-block;
+                               background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                               color: white;
+                               padding: 15px 30px;
+                               text-decoration: none;
+                               border-radius: 50px;
+                               font-weight: bold;
+                               transition: transform 0.3s ease;
+                               box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+                           " 
+                           onmouseover="this.style.transform='translateY(-2px)'" 
+                           onmouseout="this.style.transform='translateY(0)'">
+                           🚀 Access Full Resource Library
+                        </a>
+                    </div>
+                    
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">📋 Available Resources Include:</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: left;">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                <h4 style="color: #333; margin-bottom: 10px;">🧘 Wellness Tools</h4>
+                                <ul style="color: #666; margin: 0; padding-left: 20px;">
+                                    <li>Guided meditation sessions</li>
+                                    <li>Stress management techniques</li>
+                                    <li>Mindfulness exercises</li>
+                                    <li>Breathing techniques</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                <h4 style="color: #333; margin-bottom: 10px;">📚 Educational Articles</h4>
+                                <ul style="color: #666; margin: 0; padding-left: 20px;">
+                                    <li>Mental health awareness</li>
+                                    <li>Work-life balance tips</li>
+                                    <li>Burnout prevention</li>
+                                    <li>Resilience building</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                                <h4 style="color: #333; margin-bottom: 10px;">👥 Professional Support</h4>
+                                <ul style="color: #666; margin: 0; padding-left: 20px;">
+                                    <li>Counseling resources</li>
+                                    <li>Support group directories</li>
+                                    <li>Professional networks</li>
+                                    <li>Crisis intervention</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add CSS animation for loading spinner
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Assemble modal
+            iframeContainer.appendChild(loadingDiv);
+            iframeContainer.appendChild(iframe);
+            iframeContainer.appendChild(fallbackContent);
+            modalContent.appendChild(header);
+            modalContent.appendChild(iframeContainer);
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+
+            // Event handlers
+            iframe.onload = function() {
+                setTimeout(() => {
+                    loadingDiv.style.display = 'none';
+                    iframe.style.opacity = '1';
+                    showNotification('✅ Resource library loaded successfully!', 'success');
+                }, 1000);
+            };
+
+            iframe.onerror = function() {
+                loadingDiv.style.display = 'none';
+                fallbackContent.style.display = 'block';
+                showNotification('⚠️ Loading fallback resources - external site unavailable', 'warning');
+            };
+
+            // Timeout fallback (10 seconds)
+            setTimeout(() => {
+                if (loadingDiv.style.display !== 'none') {
+                    loadingDiv.style.display = 'none';
+                    fallbackContent.style.display = 'block';
+                    showNotification('⏰ Loading timeout - showing offline resources', 'warning');
+                }
+            }, 10000);
+
+            // Close modal handlers
+            document.getElementById('closeResourceModal').onclick = function() {
+                modal.style.opacity = '0';
+                modalContent.style.transform = 'translateY(50px)';
+                setTimeout(() => {
+                    modal.remove();
+                }, 300);
+            };
+
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.style.opacity = '0';
+                    modalContent.style.transform = 'translateY(50px)';
+                    setTimeout(() => {
+                        modal.remove();
+                    }, 300);
+                }
+            };
+
+            // Animate modal in
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modalContent.style.transform = 'translateY(0)';
+            }, 10);
+
+            // Track analytics
+            console.log('Resource Library Modal opened');
+            if (typeof trackWellnessInteraction === 'function') {
+                trackWellnessInteraction('external_resource_library_opened');
+            }
+        }
+
+        // Enhanced notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 20px 25px;
+                border-radius: 15px;
+                color: white;
+                font-weight: 600;
+                font-size: 0.95rem;
+                z-index: 9999;
+                max-width: 400px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+                transition: all 0.3s ease;
+                transform: translateX(100%);
+                ${type === 'success' ? 'background: linear-gradient(135deg, #059669, #10B981);' : 
+                  type === 'error' ? 'background: linear-gradient(135deg, #DC2626, #EF4444);' : 
+                  'background: linear-gradient(135deg, #007C6C, #00A885);'}
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}" style="font-size: 1.2rem; margin-top: 2px;"></i>
+                    <div style="flex: 1; line-height: 1.4;">${message}</div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; margin-left: 10px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Slide in animation
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // Enhanced tracking system with local storage
+        function trackWellnessInteraction(action) {
+            const data = {
+                timestamp: new Date().toISOString(),
+                stressLevel: '{{ prediction }}',
+                action: action,
+                sessionId: getSessionId(),
+                userAgent: navigator.userAgent,
+                pageUrl: window.location.href
+            };
+            
+            // Store in localStorage for demo purposes
+            const existingData = JSON.parse(localStorage.getItem('wellnessTracking') || '[]');
+            existingData.push(data);
+            
+            // Keep only last 100 entries to prevent storage overflow
+            if (existingData.length > 100) {
+                existingData.splice(0, existingData.length - 100);
+            }
+            
+            localStorage.setItem('wellnessTracking', JSON.stringify(existingData));
+            
+            // Update analytics display
+            updateAnalyticsDisplay();
+        }
+
+        function getSessionId() {
+            let sessionId = sessionStorage.getItem('wellnessSessionId');
+            if (!sessionId) {
+                sessionId = 'sess_' + Math.random().toString(36).substr(2, 12) + '_' + Date.now();
+                sessionStorage.setItem('wellnessSessionId', sessionId);
+            }
+            return sessionId;
+        }
+
+        function updateAnalyticsDisplay() {
+            const trackingData = JSON.parse(localStorage.getItem('wellnessTracking') || '[]');
+            const recentData = trackingData.filter(item => {
+                const itemDate = new Date(item.timestamp);
+                const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                return itemDate > weekAgo;
+            });
+            
+            // Update metric displays with real data if available
+            const metricCards = document.querySelectorAll('.metric-value');
+            if (metricCards.length >= 4) {
+                metricCards[2].textContent = recentData.length; // Active Strategies
+                metricCards[3].textContent = Math.floor(recentData.length * 2.5); // Hours Practiced (estimated)
+            }
+        }
+
+        // Initialize enhanced features on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Track page visit
+            trackWellnessInteraction('results_page_view');
+            
+            // Add click tracking to tool cards
+            const toolCards = document.querySelectorAll('.tool-card');
+            toolCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const toolTitle = this.querySelector('.tool-title').textContent.toLowerCase().replace(/\\s+/g, '_');
+                    trackWellnessInteraction(`tool_interaction_${toolTitle}`);
+                });
+            });
+
+            // Add click tracking to therapist booking buttons
+            const therapistButtons = document.querySelectorAll('.therapist-card .btn-primary');
+            therapistButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    trackWellnessInteraction('therapist_booking_initiated');
+                });
+            });
+
+            // Add hover effects to wellness categories
+            const wellnessCategories = document.querySelectorAll('.wellness-category');
+            wellnessCategories.forEach(category => {
+                category.addEventListener('mouseenter', function() {
+                    trackWellnessInteraction('wellness_category_hover');
+                });
+            });
+
+            // Initialize progress metrics with any existing data
+            updateAnalyticsDisplay();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                const stressLevel = '{{ prediction }}';
+                const welcomeMessage = stressLevel.includes('high') ? 
+                    '🚨 Your wellness plan is ready. Immediate support resources are available.' :
+                    stressLevel.includes('medium') ?
+                    '⚠️ Your personalized stress reduction plan is ready. Regular support recommended.' :
+                    '✅ Your performance optimization plan is ready. Excellent wellness management!';
+                    
+                showNotification(welcomeMessage, stressLevel.includes('high') ? 'error' : stressLevel.includes('medium') ? 'info' : 'success');
+            }, 2000);
+        });
+
+        // Enhanced floating animation for precaution cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const precautionCards = document.querySelectorAll('.precaution-card');
+            
+            // Wait for all slide-in animations to complete, then add floating
+            setTimeout(() => {
+                precautionCards.forEach(card => {
+                    card.classList.add('animate-float');
+                });
+                
+                // Remove the animate-float class after animation completes
+                setTimeout(() => {
+                    precautionCards.forEach(card => {
+                        card.classList.remove('animate-float');
+                    });
+                }, 1500); // Wait 1.5 seconds to ensure all animations complete
+            }, 2000); // Wait 2 seconds for all slide-in animations to complete
+        });
+    </script>
+</body>
+</html>

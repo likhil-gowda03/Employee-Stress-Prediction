@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Professionals - Stress Management Experts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F6FFFD 0%, #FFFFFF 60%);
+            min-height: 100vh;
+            color: #1f2937;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 124, 108, 0.08) 0%, transparent 55%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 184, 153, 0.06) 0%, transparent 55%),
+                        radial-gradient(circle at 40% 40%, rgba(0, 124, 108, 0.04) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .medical-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #007C6C, #00A885);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+            border: 1px solid rgba(0, 168, 133, 0.25);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #073b35;
+            text-shadow: none;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(2, 44, 34, 0.10);
+        }
+
+        .professionals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .professional-card {
+            background: #F8FFFE;
+            border: 1px solid #E5E7EB;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .professional-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(0, 124, 108, 0.45), rgba(0, 168, 133, 0.25));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .professional-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .professional-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+            border-color: #D1D5DB;
+        }
+
+        .professional-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .professional-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007C6C, #00A885);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 24px;
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+        }
+
+        .professional-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #065f54;
+        }
+
+        .professional-info .location {
+            color: #007C6C;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .professional-info .location i {
+            margin-right: 5px;
+        }
+
+        .professional-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 0.9rem;
+        }
+
+        .rating-text {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .platform-badge.practo {
+            background: linear-gradient(135deg, #00d4aa, #00b894);
+        }
+
+        .platform-badge.lybrate {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+
+        .platform-badge.psychology-india {
+            background: linear-gradient(135deg, #a855f7, #9333ea);
+        }
+
+        .platform-badge.live-love-laugh {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .platform-badge.mindclan {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+        }
+
+        .platform-badge.therapyroute {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .regional-tag {
+            display: inline-block;
+            background: rgba(0, 124, 108, 0.1);
+            color: #065f54;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 8px;
+            border: 1px solid rgba(0, 124, 108, 0.2);
+        }
+
+        .certification-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .therapist-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .detail-value {
+            color: #6b7280;
+        }
+
+        .languages {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .language-tag {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            border: 1px solid #d1d5db;
+        }
+
+        .session-formats {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .format-tag {
+            background: #ecfdf5;
+            color: #059669;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            border: 1px solid #d1fae5;
+        }
+
+        .book-appointment {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .book-appointment:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .professional-description {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #007C6C, #00A885);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 124, 108, 0.30);
+        }
+
+        .contact-link i {
+            margin-right: 8px;
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        .contact-link.website {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-link.website:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-link.phone {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .contact-link.phone:hover {
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        .contact-link.email {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .contact-link.email:hover {
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #065f54;
+            text-align: center;
+        }
+
+        .info-section p {
+            color: #475569;
+            line-height: 1.7;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #007C6C, #00A885);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 124, 108, 0.25);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 124, 108, 0.30);
+        }
+
+        .nav-btn i {
+            margin-right: 8px;
+        }
+
+        .nav-btn.secondary {
+            background: linear-gradient(135deg, #0EA5A5, #2DD4BF);
+            box-shadow: 0 8px 24px rgba(14, 165, 165, 0.25);
+        }
+
+        .nav-btn.secondary:hover {
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.20);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 124, 108, 0.18);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 0.5s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 1.5s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+        }
+
+        /* Location Filter Styles */
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #065f54;
+        }
+
+        .filter-dropdown {
+            padding: 10px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #ffffff;
+            color: #1f2937;
+            min-width: 160px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .filter-dropdown:focus {
+            outline: none;
+            border-color: #007C6C;
+            box-shadow: 0 0 0 3px rgba(0, 124, 108, 0.1);
+        }
+
+        .filter-dropdown:disabled {
+            background: #f9fafb;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .reset-filter {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #6b7280, #9ca3af);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-filter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 114, 128, 0.3);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            background: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: #6b7280;
+        }
+
+        .no-results h3 {
+            color: #065f54;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .professionals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .professional-card {
+                padding: 20px;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .filter-dropdown {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="header">
+            <div class="medical-badge">
+                <i class="fas fa-user-md"></i> Professional Network
+            </div>
+            <h1><i class="fas fa-stethoscope"></i> Stress Management Experts</h1>
+            <p>Connect with certified medical professionals specializing in workplace stress, mental health, and wellness management. Get expert guidance for your stress-related concerns.</p>
+        </div>
+
+        <div class="card">
+            <div class="info-section">
+                <h2><i class="fas fa-info-circle"></i> Why Consult a Stress Management Expert?</h2>
+                <p>Professional stress management experts can provide personalized strategies, therapeutic interventions, and evidence-based approaches to help you manage workplace stress, improve mental health, and enhance overall well-being. They offer confidential consultations and tailored treatment plans.</p>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label class="filter-label" for="stateSelect">Select State:</label>
+                    <select id="stateSelect" class="filter-dropdown">
+                        <option value="">Select State</option>
+                        <!-- States -->
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <!-- Union Territories -->
+                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                        <option value="Chandigarh">Chandigarh</option>
+                        <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                        <option value="Ladakh">Ladakh</option>
+                        <option value="Lakshadweep">Lakshadweep</option>
+                        <option value="Puducherry">Puducherry</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" for="citySelect">Select City:</label>
+                    <select id="citySelect" class="filter-dropdown" disabled>
+                        <option value="">Select City</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" for="specializationSelect">Specialization:</label>
+                    <select id="specializationSelect" class="filter-dropdown">
+                        <option value="">All Specializations</option>
+                        <option value="CBT">Cognitive Behavioral Therapy (CBT)</option>
+                        <option value="Clinical Psychology">Clinical Psychology</option>
+                        <option value="Counseling Psychology">Counseling Psychology</option>
+                        <option value="Couples Therapy">Couples Therapy</option>
+                        <option value="Family Therapy">Family Therapy</option>
+                        <option value="Trauma Therapy">Trauma Therapy</option>
+                        <option value="Child Psychology">Child Psychology</option>
+                        <option value="Addiction Counseling">Addiction Counseling</option>
+                        <option value="Workplace Stress">Workplace Stress</option>
+                        <option value="Depression & Anxiety">Depression & Anxiety</option>
+                        <option value="ADHD">ADHD</option>
+                        <option value="Grief Counseling">Grief Counseling</option>
+                        <option value="Mindfulness">Mindfulness & Meditation</option>
+                        <option value="Neuropsychology">Neuropsychology</option>
+                        <option value="Rehabilitation Psychology">Rehabilitation Psychology</option>
+                        <option value="LGBTQ+ Affirmative">LGBTQ+ Affirmative Therapy</option>
+                        <option value="Gender Identity">Gender Identity Counseling</option>
+                        <option value="Eating Disorders">Eating Disorders</option>
+                        <option value="Sleep Disorders">Sleep Disorders</option>
+                        <option value="Geriatric Psychology">Geriatric Psychology</option>
+                        <option value="Substance Abuse">Substance Abuse Treatment</option>
+                        <option value="Bipolar Disorder">Bipolar Disorder</option>
+                        <option value="OCD">Obsessive-Compulsive Disorder</option>
+                        <option value="PTSD">Post-Traumatic Stress Disorder</option>
+                        <option value="Spiritual Counseling">Spiritual & Cultural Counseling</option>
+                        <option value="Adolescent Therapy">Adolescent & Teen Counseling</option>
+                        <option value="Couples Therapy">Couples & Marriage Counseling</option>
+                        <option value="Rural Mental Health">Rural & Community Mental Health</option>
+                        <option value="Behavioral Therapy">Behavioral & Learning Disorders</option>
+                        <option value="Anxiety Disorders">Anxiety & Panic Disorders</option>
+                        <option value="Occupational Therapy">Occupational & Rehabilitation Psychology</option>
+                        <option value="Women's Mental Health">Women's Mental Health & Perinatal Psychology</option>
+                        <option value="Stress Management">Workplace Stress & Burnout</option>
+                        <option value="Art Therapy">Art & Expressive Therapy</option>
+                        <option value="Cultural Psychology">Cultural & Indigenous Psychology</option>
+                        <option value="Isolation Therapy">Island Community Mental Health</option>
+                    </select>
+                </div>
+                <button class="reset-filter" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="professionals-grid">
+            <!-- NORTH REGION -->
+            <!-- Delhi Professionals -->
+            <div class="professional-card" data-state="Delhi" data-city="New Delhi" data-specialization="CBT">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Neha Gupta</h3>
+                        <div class="specialty">CBT Specialist & Trauma Therapist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> New Delhi, Delhi <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (178 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Expert in cognitive behavioral therapy, PTSD treatment, and stress-related disorders. Certified in trauma-informed care and specializes in helping professionals manage workplace anxiety.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Delhi Mind Care Clinic</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">14 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Punjabi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Punjab" data-city="Chandigarh" data-specialization="LGBTQ+ Affirmative">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Arjun Singh</h3>
+                        <div class="specialty">LGBTQ+ Affirmative Therapist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Chandigarh, Punjab <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (95 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialized in LGBTQ+ affirmative therapy, gender identity counseling, and inclusive mental health care. Experienced in working with diverse communities and identity-related stress.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Rainbow Mental Health Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">9 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Punjabi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Support Groups</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOUTH REGION -->
+            <!-- Karnataka Professionals -->
+            <div class="professional-card" data-state="Karnataka" data-city="Bengaluru" data-specialization="Clinical Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Priya Sharma</h3>
+                        <div class="specialty">Clinical Psychologist & CBT Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (124 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Expert in workplace stress, burnout prevention, and cognitive behavioral therapy. RCI-certified with extensive experience in helping IT professionals manage high-pressure environments.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Mind Wellness Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">12 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Kannada</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Hybrid</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Tamil Nadu" data-city="Chennai" data-specialization="Child Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Meera Krishnan</h3>
+                        <div class="specialty">Child Psychology & Family Counselor</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Chennai, Tamil Nadu <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (145 reviews)</div>
+                            <div class="platform-badge psychology-india">PsychologyIndia</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialist in child psychology, developmental disorders, and family stress management. Expert in helping families cope with work-related stress impacts on children.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Chennai Child Development Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">16 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Tamil</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Telugu</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Family Sessions</span>
+                        <span class="format-tag">Play Therapy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEST REGION -->
+            <!-- Maharashtra Professionals -->
+            <div class="professional-card" data-state="Maharashtra" data-city="Mumbai" data-specialization="Depression & Anxiety">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Sunita Patel</h3>
+                        <div class="specialty">Depression, Anxiety & Trauma Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (203 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Expert in treating depression, anxiety disorders, and trauma-related stress. Specializes in EMDR therapy and mindfulness-based interventions for corporate professionals.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Mindful Healing Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">15 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Gujarati</span>
+                            <span class="language-tag">Marathi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Group Sessions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Maharashtra" data-city="Pune" data-specialization="Family Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Amit Joshi</h3>
+                        <div class="specialty">Family Therapy & Relationship Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (156 reviews)</div>
+                            <div class="platform-badge practo">Practo Verified</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialized in family dynamics, couple therapy, and relationship counseling. Expert in work-life balance issues affecting family relationships.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Family Harmony Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">10 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Marathi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Couples</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EAST REGION -->
+            <!-- West Bengal Professionals -->
+            <div class="professional-card" data-state="West Bengal" data-city="Kolkata" data-specialization="Grief Counseling">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Ritu Banerjee</h3>
+                        <div class="specialty">Grief Counselor & Bereavement Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Kolkata, West Bengal <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (167 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Expert in grief counseling, bereavement support, and family stress dynamics. RCI-certified specialist in helping families cope with loss while managing work responsibilities.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Kolkata Grief Support Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">13 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Bengali</span>
+                            <span class="language-tag">Hindi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Support Groups</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTRAL REGION -->
+            <!-- Telangana Professionals -->
+            <div class="professional-card" data-state="Telangana" data-city="Hyderabad" data-specialization="Addiction Counseling">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Ramesh Reddy</h3>
+                        <div class="specialty">Addiction Counselor & Rehabilitation Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana <span class="regional-tag">Central</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.6/5 (92 reviews)</div>
+                            <div class="platform-badge lybrate">Lybrate Verified</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialized in addiction counseling, rehabilitation psychology, and stress-induced substance abuse. Expert in tech industry addiction and behavioral interventions.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Hyderabad Recovery Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">11 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Telugu</span>
+                            <span class="language-tag">Hindi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Group Therapy</span>
+                        <span class="format-tag">Rehabilitation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NORTHEAST REGION -->
+            <!-- Assam Professionals -->
+            <div class="professional-card" data-state="Assam" data-city="Guwahati" data-specialization="PTSD">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Ananya Sharma</h3>
+                        <div class="specialty">PTSD & Trauma Recovery Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Guwahati, Assam <span class="regional-tag">Northeast</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.7/5 (87 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialized in PTSD treatment, trauma recovery, and cultural sensitivity in mental health care. Expert in working with diverse northeastern communities and conflict-related trauma.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Northeast Trauma Care Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">10 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                            <span class="language-tag">Assamese</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Community Outreach</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Tier 2 & 3 City Coverage -->
+            <div class="professional-card" data-state="Madhya Pradesh" data-city="Bhopal" data-specialization="Eating Disorders">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Kavya Malhotra</h3>
+                        <div class="specialty">Eating Disorders & Body Image Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Bhopal, Madhya Pradesh <span class="regional-tag">Central</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.5/5 (73 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Expert in eating disorders, body image issues, and adolescent mental health. Specializes in helping young adults and teenagers develop healthy relationships with food and body image.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Bhopal Wellness Institute</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">8 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Hindi</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Online</span>
+                        <span class="format-tag">Group Therapy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Kerala" data-city="Kochi" data-specialization="Geriatric Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="professional-info">
+                        <h3>Dr. Sreekumar Pillai</h3>
+                        <div class="specialty">Geriatric Psychology & Elder Care</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Kochi, Kerala <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (134 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">
+                    Specialist in geriatric psychology, dementia care, and elder mental health. Combines traditional Kerala healing practices with modern psychological interventions.
+                </div>
+                <div class="therapist-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Clinic:</span>
+                        <span class="detail-value">Kerala Elder Care Center</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Experience:</span>
+                        <span class="detail-value">18 years</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certification:</span>
+                        <span class="certification-badge">RCI Licensed</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <div class="languages">
+                            <span class="language-tag">English</span>
+                            <span class="language-tag">Malayalam</span>
+                            <span class="language-tag">Tamil</span>
+                        </div>
+                    </div>
+                    <div class="session-formats">
+                        <span class="format-tag">In-Person</span>
+                        <span class="format-tag">Home Visits</span>
+                        <span class="format-tag">Family Counseling</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWLY ADDED THERAPISTS -->
+            <div class="professional-card" data-state="Rajasthan" data-city="Jaipur" data-specialization="Depression & Anxiety">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Anjali Sharma</h3>
+                        <div class="specialty">Depression & Anxiety Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (150 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in evidence-based treatments for depression and anxiety disorders, focusing on young adults and professionals.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Jaipur Mind Clinic</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">10 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Rajasthani</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Online</span></div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Maharashtra" data-city="Pune" data-specialization="LGBTQ+ Affirmative">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Rohan Das (He/Him)</h3>
+                        <div class="specialty">LGBTQ+ Affirmative Therapist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (110 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Queer-affirmative therapist providing a safe, non-judgmental space for individuals from the LGBTQIA+ community.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Pune Inclusivity Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">8 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Marathi</span></div></div>
+                    <div class="session-formats"><span class="format-tag">Online</span><span class="format-tag">In-Person</span><span class="format-tag">Support Groups</span></div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Uttar Pradesh" data-city="Lucknow" data-specialization="Trauma Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Fatima Khan</h3>
+                        <div class="specialty">Trauma & PTSD Specialist</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Lucknow, Uttar Pradesh <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (130 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in trauma-informed care, helping clients process and heal from traumatic experiences using EMDR and somatic techniques.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Lucknow Trauma Recovery</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">12 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Urdu</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Online</span></div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Madhya Pradesh" data-city="Indore" data-specialization="Substance Abuse">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Vikram Singh</h3>
+                        <div class="specialty">Substance Abuse Treatment</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Indore, Madhya Pradesh <span class="regional-tag">Central</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (95 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Dedicated to helping individuals overcome addiction through compassionate, evidence-based treatment and rehabilitation programs.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Indore De-addiction Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">15 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Rehabilitation</span></div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Kerala" data-city="Kochi" data-specialization="Gender Identity">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Priya Nair (She/Her)</h3>
+                        <div class="specialty">Gender Identity Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Kochi, Kerala <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (105 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Provides support and counseling for individuals exploring their gender identity, offering a safe space for discovery and transition.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Kochi Gender Affirmation Clinic</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">9 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Malayalam</span></div></div>
+                    <div class="session-formats"><span class="format-tag">Online</span><span class="format-tag">In-Person</span></div>
+                </div>
+            </div>
+
+            <div class="professional-card" data-state="Bihar" data-city="Patna" data-specialization="Geriatric Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Sanjay Gupta</h3>
+                        <div class="specialty">Geriatric Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Patna, Bihar <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.6/5 (88 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Focuses on the mental and emotional well-being of older adults, addressing issues like loneliness, depression, and cognitive decline.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Patna Elder Care Services</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">18 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Bhojpuri</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Home Visits</span></div>
+                </div>
+                
+            </div>
+
+            <!-- Tier 2 & 3 City Expansion -->
+            <div class="professional-card" data-state="Uttar Pradesh" data-city="Varanasi" data-specialization="Spiritual Counseling">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Radha Pandey</h3>
+                        <div class="specialty">Spiritual & Cultural Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Varanasi, Uttar Pradesh <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (92 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Integrates traditional Indian spiritual practices with modern psychology, serving clients seeking holistic mental wellness rooted in cultural values.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Varanasi Mind & Spirit Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">14 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Sanskrit</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Spiritual Guidance</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Tamil Nadu" data-city="Coimbatore" data-specialization="Adolescent Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Meera Krishnan</h3>
+                        <div class="specialty">Adolescent & Teen Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (127 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in helping teenagers navigate academic pressure, identity issues, and family conflicts with culturally sensitive approaches.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Coimbatore Teen Wellness</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">11 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Tamil</span><span class="language-tag">English</span><span class="language-tag">Malayalam</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Online</span><span class="format-tag">Family Sessions</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Maharashtra" data-city="Nashik" data-specialization="Couples Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Rahul & Dr. Sunita Joshi</h3>
+                        <div class="specialty">Couples & Marriage Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Nashik, Maharashtra <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (143 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Husband-wife therapy team providing comprehensive relationship counseling, pre-marital guidance, and family mediation services.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Nashik Relationship Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">16 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Marathi</span><span class="language-tag">Hindi</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Couples Sessions</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Chhattisgarh" data-city="Raipur" data-specialization="Rural Mental Health">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Anita Verma</h3>
+                        <div class="specialty">Rural & Community Mental Health</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Raipur, Chhattisgarh <span class="regional-tag">Central</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (76 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Dedicated to bringing mental health services to rural communities, specializing in culturally appropriate interventions and community outreach.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Raipur Community Mental Health</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">13 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">Chhattisgarhi</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Community Outreach</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Gujarat" data-city="Rajkot" data-specialization="Behavioral Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Kiran Patel</h3>
+                        <div class="specialty">Behavioral & Learning Disorders</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Rajkot, Gujarat <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (134 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in treating ADHD, autism spectrum disorders, and learning disabilities in children and adolescents using evidence-based behavioral interventions.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Rajkot Child Development Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">12 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Gujarati</span><span class="language-tag">Hindi</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Behavioral Assessment</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="West Bengal" data-city="Siliguri" data-specialization="Anxiety Disorders">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Pradip Ghosh</h3>
+                        <div class="specialty">Anxiety & Panic Disorders</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Siliguri, West Bengal <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.6/5 (89 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in treating various anxiety disorders using cognitive-behavioral therapy and mindfulness-based approaches in the northeastern region.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Siliguri Anxiety Care</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">15 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Bengali</span><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Nepali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Group Therapy</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Uttar Pradesh" data-city="Agra" data-specialization="Occupational Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Kavita Sharma</h3>
+                        <div class="specialty">Occupational & Rehabilitation Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Agra, Uttar Pradesh <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (98 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Helps individuals with physical and mental disabilities develop skills for daily living and vocational rehabilitation in the historic city of Agra.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Agra Rehabilitation Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">17 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Urdu</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Rehabilitation</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Odisha" data-city="Berhampur" data-specialization="Women's Mental Health">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Lalita Rath</h3>
+                        <div class="specialty">Women's Mental Health & Perinatal Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Berhampur, Odisha <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (81 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Focuses on women's mental health issues including postpartum depression, anxiety during pregnancy, and work-life balance challenges.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Berhampur Women's Wellness</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">10 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Odia</span><span class="language-tag">English</span><span class="language-tag">Hindi</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Online</span><span class="format-tag">Support Groups</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Jharkhand" data-city="Dhanbad" data-specialization="Stress Management">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Ravi Kumar</h3>
+                        <div class="specialty">Workplace Stress & Burnout</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Dhanbad, Jharkhand <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.5/5 (95 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in helping professionals in mining and industrial sectors manage work-related stress, trauma, and occupational hazards' psychological impact.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Dhanbad Industrial Psychology Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">14 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Bengali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Corporate Sessions</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Haryana" data-city="Hisar" data-specialization="Child Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Neha Aggarwal</h3>
+                        <div class="specialty">Child & Developmental Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Hisar, Haryana <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (112 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in child developmental assessments, learning disabilities, and behavioral interventions for children from agricultural communities.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Hisar Child Development Services</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">9 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">Haryanvi</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Play Therapy</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Karnataka" data-city="Mysuru" data-specialization="Art Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Lakshmi Narasimhan</h3>
+                        <div class="specialty">Art & Expressive Therapy</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Mysuru, Karnataka <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (87 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Uses traditional and contemporary art forms to help clients express emotions and process trauma in the culturally rich environment of Mysuru.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Mysuru Creative Healing Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">11 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Kannada</span><span class="language-tag">English</span><span class="language-tag">Tamil</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Art Workshops</span></div>
+                </div>
+                
+            </div>
+
+            <!-- COMPREHENSIVE TIER 2 & 3 CITY EXPANSION - NORTH REGION -->
+            <div class="professional-card" data-state="Uttarakhand" data-city="Haridwar" data-specialization="Mindfulness">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Ravi Shankar</h3>
+                        <div class="specialty">Mindfulness & Spiritual Healing</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Haridwar, Uttarakhand <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (156 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Combines ancient yogic wisdom with modern psychology to help individuals find inner peace and manage stress in the spiritual city of Haridwar.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Ganga Healing Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">20 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Sanskrit</span><span class="language-tag">Garhwali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Meditation Groups</span><span class="format-tag">Spiritual Retreats</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Himachal Pradesh" data-city="Dharamshala" data-specialization="Trauma Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Tenzin Dolma</h3>
+                        <div class="specialty">Trauma & Refugee Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Dharamshala, Himachal Pradesh <span class="regional-tag">North</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (142 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in helping trauma survivors, refugees, and individuals dealing with displacement-related stress using culturally sensitive approaches.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Himalayan Trauma Recovery Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">14 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Tibetan</span><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Himachali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Group Therapy</span><span class="format-tag">Community Healing</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Rajasthan" data-city="Udaipur" data-specialization="Family Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Padmini Rajput</h3>
+                        <div class="specialty">Family & Relationship Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Udaipur, Rajasthan <span class="regional-tag">West</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (118 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in traditional Rajasthani family dynamics and modern relationship challenges, helping families navigate cultural transitions.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Udaipur Family Wellness Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">13 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Rajasthani</span><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Gujarati</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Family Sessions</span><span class="format-tag">Pre-marital Counseling</span></div>
+                </div>
+                
+            </div>
+
+            <!-- EAST REGION EXPANSION -->
+            <div class="professional-card" data-state="West Bengal" data-city="Durgapur" data-specialization="Occupational Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Subhash Banerjee</h3>
+                        <div class="specialty">Industrial & Occupational Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Durgapur, West Bengal <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.6/5 (103 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in work-related stress, industrial safety psychology, and helping steel industry workers manage occupational mental health challenges.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Durgapur Industrial Mental Health</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">16 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Bengali</span><span class="language-tag">Hindi</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Workplace Counseling</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Odisha" data-city="Cuttack" data-specialization="Child Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Sailendra Mohanty</h3>
+                        <div class="specialty">Child & Adolescent Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Cuttack, Odisha <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (127 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in developmental disorders, learning disabilities, and behavioral issues in children from traditional Odia families.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Cuttack Child Development Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">12 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Odia</span><span class="language-tag">English</span><span class="language-tag">Hindi</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Play Therapy</span><span class="format-tag">Educational Assessment</span></div>
+                </div>
+                
+            </div>
+
+            <!-- SOUTH REGION EXPANSION -->
+            <div class="professional-card" data-state="Karnataka" data-city="Mangaluru" data-specialization="Depression & Anxiety">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Priya Shenoy</h3>
+                        <div class="specialty">Coastal Community Mental Health</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Mangaluru, Karnataka <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (134 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Serves fishing communities and coastal populations, addressing unique mental health challenges faced by maritime communities.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Mangaluru Coastal Mental Health</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">15 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Tulu</span><span class="language-tag">Kannada</span><span class="language-tag">Konkani</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Community Outreach</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Tamil Nadu" data-city="Salem" data-specialization="Addiction Counseling">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Karthik Raman</h3>
+                        <div class="specialty">Addiction & Substance Abuse</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (89 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Dedicated to helping individuals overcome alcohol and substance dependencies common in textile industry workers.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Salem De-addiction Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">18 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Tamil</span><span class="language-tag">English</span><span class="language-tag">Kannada</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Group Support</span><span class="format-tag">Family Counseling</span></div>
+                </div>
+                
+            </div>
+
+            <!-- CENTRAL REGION EXPANSION -->
+            <div class="professional-card" data-state="Madhya Pradesh" data-city="Jabalpur" data-specialization="PTSD">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Archana Tiwari</h3>
+                        <div class="specialty">PTSD & Disaster Recovery</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Jabalpur, Madhya Pradesh <span class="regional-tag">Central</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (145 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in trauma recovery for natural disaster survivors and accident victims, with extensive experience in crisis intervention.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Jabalpur Trauma Recovery Institute</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">17 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">English</span><span class="language-tag">Bundeli</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Crisis Intervention</span><span class="format-tag">EMDR Therapy</span></div>
+                </div>
+                
+            </div>
+
+            <!-- NORTHEAST REGION EXPANSION -->
+            <div class="professional-card" data-state="Manipur" data-city="Imphal" data-specialization="Cultural Psychology">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Nongmaithem Binalakshmi</h3>
+                        <div class="specialty">Cultural & Indigenous Psychology</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Imphal, Manipur <span class="regional-tag">Northeast</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.9/5 (76 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Expert in traditional Manipuri healing practices integrated with modern psychology, serving indigenous communities with cultural sensitivity.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Imphal Cultural Healing Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">11 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Manipuri</span><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Bengali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Cultural Healing</span><span class="format-tag">Community Sessions</span></div>
+                </div>
+                
+            </div>
+
+            <!-- TIER 3 CITIES - UNDERSERVED AREAS -->
+            <div class="professional-card" data-state="Bihar" data-city="Bhagalpur" data-specialization="Rural Mental Health">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Rajesh Kumar Singh</h3>
+                        <div class="specialty">Rural & Agricultural Community Mental Health</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Bhagalpur, Bihar <span class="regional-tag">East</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.6/5 (67 reviews)</div>
+                            <div class="platform-badge live-love-laugh">Live Love Laugh</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Provides mental health services to farming communities, addressing rural isolation, crop failure stress, and agricultural worker mental health.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Bhagalpur Rural Mental Health Clinic</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">14 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Hindi</span><span class="language-tag">Bhojpuri</span><span class="language-tag">Maithili</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Village Outreach</span><span class="format-tag">Mobile Clinic</span></div>
+                </div>
+                
+            </div>
+
+            <div class="professional-card" data-state="Karnataka" data-city="Udupi" data-specialization="Spiritual Counseling">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Shantaram Acharya</h3>
+                        <div class="specialty">Spiritual & Temple-based Counseling</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Udupi, Karnataka <span class="regional-tag">South</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★★</div>
+                            <div class="rating-text">4.8/5 (93 reviews)</div>
+                            <div class="platform-badge therapyroute">TherapyRoute</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Integrates ancient Vedic wisdom with modern psychology, serving pilgrims and local communities in the temple town of Udupi.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Udupi Spiritual Wellness Center</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">19 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">Sanskrit</span><span class="language-tag">Kannada</span><span class="language-tag">Tulu</span><span class="language-tag">English</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Spiritual Guidance</span><span class="format-tag">Meditation Therapy</span></div>
+                </div>
+                
+            </div>
+
+            <!-- ISLAND TERRITORIES -->
+            <div class="professional-card" data-state="Andaman and Nicobar Islands" data-city="Port Blair" data-specialization="Isolation Therapy">
+                <div class="professional-header">
+                    <div class="professional-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="professional-info">
+                        <h3>Dr. Manoj Krishnan</h3>
+                        <div class="specialty">Island Community Mental Health</div>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Port Blair, Andaman and Nicobar Islands <span class="regional-tag">Island</span></div>
+                        <div class="professional-rating">
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-text">4.7/5 (54 reviews)</div>
+                            <div class="platform-badge mindclan">TheMindClan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="professional-description">Specializes in treating isolation-related depression, island fever, and adjustment disorders unique to remote island communities.</div>
+                <div class="therapist-details">
+                    <div class="detail-row"><span class="detail-label">Clinic:</span><span class="detail-value">Port Blair Island Mental Health Services</span></div>
+                    <div class="detail-row"><span class="detail-label">Experience:</span><span class="detail-value">10 years</span></div>
+                    <div class="detail-row"><span class="detail-label">Certification:</span><span class="certification-badge">RCI Licensed</span></div>
+                    <div class="detail-row"><span class="detail-label">Languages:</span><div class="languages"><span class="language-tag">English</span><span class="language-tag">Hindi</span><span class="language-tag">Tamil</span><span class="language-tag">Bengali</span></div></div>
+                    <div class="session-formats"><span class="format-tag">In-Person</span><span class="format-tag">Online</span><span class="format-tag">Emergency Support</span></div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <h3><i class="fas fa-search"></i> No Professionals Found</h3>
+            <p>No professionals found in this location. Try selecting a different city or state, or contact us to recommend professionals in your area.</p>
+        </div>
+
+        <div class="card">
+            <div class="info-section">
+                <h2><i class="fas fa-shield-alt"></i> Important Information</h2>
+                <p>These professionals are listed for informational purposes. Always verify credentials and ensure they are licensed in your jurisdiction before seeking treatment. For immediate mental health crises, please contact emergency services or a crisis hotline.</p>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="/" class="nav-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="/results" class="nav-btn secondary">
+                <i class="fas fa-chart-line"></i> View Results
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive city data organized by state and union territory
+        const cityData = {
+            'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Nellore', 'Kurnool', 'Rajahmundry', 'Kadapa', 'Kakinada', 'Anantapur', 'Tirupati', 'Chittoor', 'Vizianagaram', 'Eluru', 'Ongole', 'Machilipatnam', 'Adoni', 'Tenali', 'Proddatur', 'Hindupur', 'Bhimavaram'],
+            'Arunachal Pradesh': ['Itanagar', 'Naharlagun', 'Pasighat', 'Tezpur', 'Bomdila', 'Ziro', 'Along', 'Basar', 'Khonsa', 'Seppa', 'Changlang', 'Tezu', 'Daporijo', 'Yingkiong', 'Roing'],
+            'Assam': ['Guwahati', 'Silchar', 'Dibrugarh', 'Jorhat', 'Nagaon', 'Tinsukia', 'Tezpur', 'Bongaigaon', 'Karimganj', 'Sivasagar', 'Goalpara', 'Barpeta', 'North Lakhimpur', 'Mangaldoi', 'Haflong', 'Diphu', 'Golaghat', 'Kokrajhar', 'Dhubri', 'Morigaon'],
+            'Bihar': ['Patna', 'Gaya', 'Bhagalpur', 'Muzaffarpur', 'Darbhanga', 'Purnia', 'Arrah', 'Begusarai', 'Katihar', 'Munger', 'Chhapra', 'Danapur', 'Saharsa', 'Sasaram', 'Hajipur', 'Dehri', 'Siwan', 'Motihari', 'Nawada', 'Bagaha'],
+            'Chhattisgarh': ['Raipur', 'Bhilai', 'Korba', 'Bilaspur', 'Durg', 'Rajnandgaon', 'Jagdalpur', 'Raigarh', 'Ambikapur', 'Mahasamund', 'Dhamtari', 'Chirmiri', 'Janjgir', 'Sakti', 'Tilda Newra', 'Mungeli', 'Naila Janjgir', 'Champa', 'Saraipali', 'Basna'],
+            'Goa': ['Panaji', 'Vasco da Gama', 'Margao', 'Mapusa', 'Ponda', 'Bicholim', 'Curchorem', 'Sanquelim', 'Cuncolim', 'Quepem', 'Valpoi', 'Pernem', 'Sanguem', 'Canacona', 'Aldona'],
+            'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bhavnagar', 'Jamnagar', 'Junagadh', 'Gandhinagar', 'Anand', 'Navsari', 'Morbi', 'Nadiad', 'Surendranagar', 'Bharuch', 'Mehsana', 'Bhuj', 'Porbandar', 'Palanpur', 'Valsad', 'Vapi', 'Gondal', 'Veraval', 'Godhra', 'Patan', 'Kalol'],
+            'Haryana': ['Gurgaon', 'Faridabad', 'Panipat', 'Ambala', 'Yamunanagar', 'Rohtak', 'Hisar', 'Karnal', 'Sonipat', 'Panchkula', 'Bhiwani', 'Sirsa', 'Bahadurgarh', 'Jind', 'Thanesar', 'Kaithal', 'Rewari', 'Narnaul', 'Pundri', 'Kosli'],
+            'Himachal Pradesh': ['Shimla', 'Solan', 'Dharamshala', 'Mandi', 'Palampur', 'Baddi', 'Nahan', 'Paonta Sahib', 'Sundarnagar', 'Chamba', 'Una', 'Kullu', 'Hamirpur', 'Bilaspur', 'Yol', 'Jogindernagar', 'Nurpur', 'Kangra', 'Santokhgarh', 'Mehatpur'],
+            'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Deoghar', 'Phusro', 'Hazaribagh', 'Giridih', 'Ramgarh', 'Medininagar', 'Chirkunda', 'Pakaur', 'Chaibasa', 'Jhumri Telaiya', 'Sahibganj', 'Gumla', 'Mihijam', 'Lohardaga', 'Simdega', 'Koderma'],
+            'Karnataka': ['Bengaluru', 'Mangaluru', 'Mysuru', 'Hubballi', 'Belagavi', 'Davanagere', 'Shivamogga', 'Udupi', 'Tumakuru', 'Ballari', 'Vijayapura', 'Gulbarga', 'Raichur', 'Hassan', 'Mandya', 'Chitradurga', 'Kolar', 'Bagalkot', 'Gadag', 'Hospet', 'Bhadravati', 'Karwar', 'Ranebennuru', 'Gangavati', 'Sirsi'],
+            'Kerala': ['Kochi', 'Thiruvananthapuram', 'Kozhikode', 'Kollam', 'Thrissur', 'Alappuzha', 'Kannur', 'Palakkad', 'Kottayam', 'Malappuram', 'Thalassery', 'Ponnani', 'Vatakara', 'Kanhangad', 'Payyanur', 'Koyilandy', 'Parappanangadi', 'Kalamassery', 'Neyyattinkara', 'Kayamkulam'],
+            'Madhya Pradesh': ['Bhopal', 'Indore', 'Gwalior', 'Jabalpur', 'Ujjain', 'Dewas', 'Satna', 'Ratlam', 'Rewa', 'Sagar', 'Singrauli', 'Burhanpur', 'Khandwa', 'Bhind', 'Chhindwara', 'Guna', 'Shivpuri', 'Vidisha', 'Chhatarpur', 'Damoh', 'Mandsaur', 'Khargone', 'Neemuch', 'Pithampur', 'Narmadapuram'],
+            'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Aurangabad', 'Kolhapur', 'Solapur', 'Thane', 'Amravati', 'Navi Mumbai', 'Sangli', 'Malegaon', 'Jalgaon', 'Akola', 'Latur', 'Dhule', 'Ahmednagar', 'Chandrapur', 'Parbhani', 'Ichalkaranji', 'Jalna', 'Ambarnath', 'Bhiwandi', 'Panvel', 'Washim'],
+            'Manipur': ['Imphal', 'Thoubal', 'Bishnupur', 'Churachandpur', 'Senapati', 'Ukhrul', 'Chandel', 'Tamenglong', 'Jiribam', 'Kangpokpi', 'Tengnoupal', 'Pherzawl', 'Noney', 'Kakching', 'Kamjong'],
+            'Meghalaya': ['Shillong', 'Tura', 'Cherrapunji', 'Jowai', 'Baghmara', 'Nongpoh', 'Mawkyrwat', 'Resubelpara', 'Ampati', 'Williamnagar', 'Mairang', 'Nongstoin'],
+            'Mizoram': ['Aizawl', 'Lunglei', 'Saiha', 'Champhai', 'Kolasib', 'Serchhip', 'Mamit', 'Lawngtlai', 'Saitual', 'Khawzawl', 'Hnahthial'],
+            'Nagaland': ['Kohima', 'Dimapur', 'Mokokchung', 'Tuensang', 'Wokha', 'Zunheboto', 'Phek', 'Kiphire', 'Longleng', 'Peren', 'Mon'],
+            'Odisha': ['Bhubaneswar', 'Cuttack', 'Rourkela', 'Berhampur', 'Sambalpur', 'Puri', 'Balasore', 'Bhadrak', 'Baripada', 'Jharsuguda', 'Jeypore', 'Barbil', 'Khordha', 'Balangir', 'Rayagada', 'Bhawanipatna', 'Dhenkanal', 'Kendrapara', 'Sunabeda', 'Paradip'],
+            'Punjab': ['Chandigarh', 'Ludhiana', 'Amritsar', 'Jalandhar', 'Patiala', 'Bathinda', 'Hoshiarpur', 'Batala', 'Pathankot', 'Moga', 'Abohar', 'Malerkotla', 'Khanna', 'Phagwara', 'Muktsar', 'Barnala', 'Rajpura', 'Firozpur', 'Kapurthala', 'Faridkot'],
+            'Rajasthan': ['Jaipur', 'Udaipur', 'Jodhpur', 'Kota', 'Ajmer', 'Bikaner', 'Alwar', 'Bharatpur', 'Sikar', 'Bhilwara', 'Pali', 'Sri Ganganagar', 'Kishangarh', 'Beawar', 'Tonk', 'Hindaun', 'Karauli', 'Gangapur', 'Sawai Madhopur', 'Jaisalmer', 'Churu', 'Jhunjhunu', 'Nagaur', 'Hanumangarh', 'Banswara'],
+            'Sikkim': ['Gangtok', 'Namchi', 'Geyzing', 'Mangan', 'Singtam', 'Jorethang', 'Naya Bazar', 'Rangpo'],
+            'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli', 'Salem', 'Vellore', 'Erode', 'Tirunelveli', 'Tiruppur', 'Thanjavur', 'Dindigul', 'Cuddalore', 'Kanchipuram', 'Karur', 'Rajapalayam', 'Nagercoil', 'Sivakasi', 'Vellore', 'Thoothukudi', 'Ambur', 'Kumbakonam', 'Pollachi', 'Pudukkottai', 'Vaniyambadi', 'Gudiyatham'],
+            'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Karimnagar', 'Ramagundam', 'Khammam', 'Mahbubnagar', 'Nalgonda', 'Adilabad', 'Miryalaguda', 'Suryapet', 'Jagtial', 'Mancherial', 'Nirmal', 'Kothagudem', 'Bodhan', 'Sangareddy', 'Metpally', 'Zahirabad', 'Medak'],
+            'Tripura': ['Agartala', 'Dharmanagar', 'Udaipur', 'Kailasahar', 'Belonia', 'Khowai', 'Ambassa', 'Ranir Bazar', 'Sonamura', 'Kumarghat', 'Ranirbazar', 'Kamalpur', 'Sabroom'],
+            'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Varanasi', 'Agra', 'Prayagraj', 'Meerut', 'Gorakhpur', 'Bareilly', 'Aligarh', 'Moradabad', 'Saharanpur', 'Ghaziabad', 'Noida', 'Firozabad', 'Jhansi', 'Muzaffarnagar', 'Mathura', 'Budaun', 'Rampur', 'Shahjahanpur', 'Farrukhabad', 'Mau', 'Hapur', 'Etawah', 'Mirzapur'],
+            'Uttarakhand': ['Dehradun', 'Haridwar', 'Roorkee', 'Haldwani', 'Rudrapur', 'Kashipur', 'Rishikesh', 'Kotdwar', 'Ramnagar', 'Pithoragarh', 'Jaspur', 'Kichha', 'Sitarganj', 'Bageshwar', 'Nainital', 'Almora', 'Pauri', 'Tehri', 'Chamoli', 'Uttarkashi'],
+            'West Bengal': ['Kolkata', 'Siliguri', 'Durgapur', 'Asansol', 'Howrah', 'Kharagpur', 'Bardhaman', 'Malda', 'Baharampur', 'Habra', 'Krishnanagar', 'Midnapore', 'Raiganj', 'Haldia', 'Bankura', 'Purulia', 'Darjeeling', 'Jalpaiguri', 'Cooch Behar', 'Alipurduar'],
+            // Union Territories
+            'Andaman and Nicobar Islands': ['Port Blair', 'Bamboo Flat', 'Garacharma', 'Diglipur', 'Baratang', 'Rangat', 'Mayabunder', 'Campbell Bay', 'Car Nicobar', 'Nancowry'],
+            'Chandigarh': ['Chandigarh'],
+            'Dadra and Nagar Haveli and Daman and Diu': ['Silvassa', 'Daman', 'Diu', 'Naroli', 'Ramnagar', 'Samarvarni', 'Masat', 'Velugam'],
+            'Delhi': ['New Delhi', 'South Delhi', 'Dwarka', 'Rohini', 'Janakpuri', 'Lajpat Nagar', 'Karol Bagh', 'Connaught Place', 'Gurgaon', 'Faridabad', 'Noida', 'Greater Noida', 'Ghaziabad', 'Saket', 'Vasant Kunj', 'Punjabi Bagh', 'Pitampura', 'Mayur Vihar', 'Laxmi Nagar', 'Preet Vihar'],
+            'Jammu and Kashmir': ['Srinagar', 'Jammu', 'Anantnag', 'Baramulla', 'Sopore', 'Kathua', 'Udhampur', 'Punch', 'Rajouri', 'Kupwara', 'Budgam', 'Ganderbal', 'Bandipora', 'Kulgam', 'Pulwama', 'Shopian', 'Doda', 'Kishtwar', 'Ramban', 'Reasi'],
+            'Ladakh': ['Leh', 'Kargil', 'Nubra', 'Zanskar', 'Drass', 'Nyoma', 'Diskit', 'Panamik', 'Turtuk', 'Hunder'],
+            'Lakshadweep': ['Kavaratti', 'Agatti', 'Amini', 'Androth', 'Bithra', 'Chetlat', 'Kadmat', 'Kalpeni', 'Kilthan', 'Minicoy'],
+            'Puducherry': ['Puducherry', 'Karaikal', 'Mahe', 'Yanam', 'Villianur', 'Ariyankuppam', 'Bahour', 'Nettapakkam', 'Mannadipet', 'Ozhukarai']
+        };
+
+        const stateSelect = document.getElementById('stateSelect');
+        const citySelect = document.getElementById('citySelect');
+        const specializationSelect = document.getElementById('specializationSelect');
+        const professionalCards = document.querySelectorAll('.professional-card');
+        const noResults = document.getElementById('noResults');
+
+        // Handle state selection
+        stateSelect.addEventListener('change', function() {
+            const selectedState = this.value;
+            
+            // Reset city dropdown
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            citySelect.disabled = !selectedState;
+            
+            if (selectedState && cityData[selectedState]) {
+                // Populate cities for selected state
+                cityData[selectedState].forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+            
+            // Filter professionals by state
+            filterProfessionals();
+        });
+
+        // Handle city selection
+        citySelect.addEventListener('change', function() {
+            filterProfessionals();
+        });
+
+        // Handle specialization selection
+        specializationSelect.addEventListener('change', function() {
+            filterProfessionals();
+        });
+
+        // Filter professionals based on selected state, city, and specialization
+        function filterProfessionals() {
+            const selectedState = stateSelect.value;
+            const selectedCity = citySelect.value;
+            const selectedSpecialization = specializationSelect.value;
+            let visibleCount = 0;
+
+            professionalCards.forEach(card => {
+                const cardState = card.getAttribute('data-state');
+                const cardCity = card.getAttribute('data-city');
+                const cardSpecialization = card.getAttribute('data-specialization');
+                
+                let shouldShow = true;
+                
+                if (selectedState && cardState !== selectedState) {
+                    shouldShow = false;
+                }
+                
+                if (selectedCity && cardCity !== selectedCity) {
+                    shouldShow = false;
+                }
+                
+                if (selectedSpecialization && cardSpecialization !== selectedSpecialization) {
+                    shouldShow = false;
+                }
+                
+                if (shouldShow) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleCount === 0 && (selectedState || selectedCity || selectedSpecialization)) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        // Reset filters function
+        function resetFilters() {
+            stateSelect.value = '';
+            citySelect.value = '';
+            specializationSelect.value = '';
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            citySelect.disabled = true;
+            
+            // Show all professionals
+            professionalCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            noResults.style.display = 'none';
+        }
+
+        // Book appointment functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('book-appointment') || e.target.closest('.book-appointment')) {
+                e.preventDefault();
+                const card = e.target.closest('.professional-card');
+                const doctorName = card.querySelector('h3').textContent;
+                const specialty = card.querySelector('.specialty').textContent;
+                const location = card.querySelector('.location').textContent;
+                
+                alert(`Booking appointment with ${doctorName}\\n${specialty}\\n${location}\\n\\nThis feature would normally redirect to the respective platform (Practo/Lybrate/PsychologyIndia) for actual booking.`);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
